@@ -1,0 +1,18 @@
+{
+  "name": "Mosaïque Suisse · VD & GE",
+  "short_name": "Mosaïque CH",
+  "description": "Préparation 9 mois à la direction et aux métiers support en santé, EMS et médico-social dans les cantons de Vaud et Genève.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090e17",
+  "theme_color": "#090e17",
+  "lang": "fr-CH",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
