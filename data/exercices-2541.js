@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Mosaïque Suisse · VD & GE — 12 Exercices pratiques corrigés (Poste 2541)
-   Comptabilité MCH2 (3), Contrôle budgétaire (3), Audit financier/SCI/AIMP (3),
-   Audit RH & Masse salariale (3). Chiffres exacts vérifiés en CHF.
+   Mosaïque Suisse · VD & GE — 16 Exercices pratiques corrigés (Poste 2541)
+   Comptabilité MCH2 (4), Contrôle budgétaire (4), Audit financier/SCI/SI (4),
+   Audit RH & Masse salariale (4). Chiffres exacts vérifiés en CHF.
    ========================================================================== */
 (function () {
   "use strict";
@@ -369,6 +369,117 @@
       ],
       managerNote: "Un jury DGOCEJ adore cette approche : avant de demander un crédit d'ETP permanent, prouvez que vous avez vérifié les gains possibles sur les processus (standardisation trames, suppression doubles saisies avec la DOSI) puis présentez le chiffrage net en ETP et CHF !",
       pitfall: "Diviser 12'960 h par 2'080 h théoriques (52 × 40 h) oublierait vacances, fériés, maladie et temps de coordination — erreur fatale de sous-dimensionnement."
+    },
+
+    // ==================== 5. COMPLÉMENTS DAY 1 (4 EXERCICES) ====================
+    {
+      id: "exo-13", num: 13, category: "Comptabilité & Finances MCH2", difficulty: "Intermédiaire", duration: "10 min", service: "DGOCEJ (Douzièmes prov.)",
+      title: "Douzièmes provisoires & Plafond légal LGAF au 1er trimestre",
+      scenario: "Le budget de l'exercice N n'est pas voté au 1er janvier. L'administration bascule en régime des **douzièmes provisoires**. Sur votre périmètre, le budget voté N−1 du groupe 31 était de **3'600'000 CHF**. Les demandes des services pour le T1 (janvier–mars) totalisent **970'000 CHF**.",
+      tableHeaders: ["Ligne demandée au T1 (janv.–mars)", "Montant (CHF)", "Caractère"],
+      tableRows: [
+        ["Budget voté annuel N−1 (Groupe 31)", "3'600'000", "Base légale de calcul"],
+        ["Dépenses récurrentes indispensables T1", "620'000", "Continuité de service"],
+        ["Placements / prestations urgentes T1", "180'000", "Obligation légale"],
+        ["Nouveau projet d'étude non urgent T1", "170'000", "Reportable après vote"]
+      ],
+      questions: [
+        "Calculez le **plafond légal cumulé du T1** (3 douzièmes provisoires).",
+        "Calculez le **dépassement du plafond T1** si toutes les demandes (970'000 CHF) étaient engagées.",
+        "Quelle décision recommandez-vous immédiatement aux chef·fe·s de service ?"
+      ],
+      checks: [
+        { id: "plafondT1", label: "Plafond légal T1 (3/12es)", unit: "CHF", expected: 900000, tol: 10 },
+        { id: "depassT1", label: "Dépassement si tout engagé", unit: "CHF", expected: 70000, tol: 10 }
+      ],
+      solutionSteps: [
+        "1 douzième provisoire mensuel = 3'600'000 ÷ 12 = **300'000 CHF/mois**.",
+        "**Plafond légal T1 (3 mois)** = 3 × 300'000 = **900'000 CHF**.",
+        "Total demandé au T1 = 620'000 + 180'000 + 170'000 = **970'000 CHF**.",
+        "**Dépassement net** = 970'000 − 900'000 = **70'000 CHF**."
+      ],
+      managerNote: "Refuser l'engagement immédiat du nouveau projet non urgent de 170'000 CHF : vous redescendez à **800'000 CHF** (100'000 CHF sous le plafond) en garantissant 100 % des obligations légales jusqu'au vote du Grand Conseil.",
+      pitfall: "Oublier qu'en régime de douzièmes provisoires, seules les dépenses indispensables à la marche courante sont autorisées — même sous le plafond."
+    },
+    {
+      id: "exo-14", num: 14, category: "Contrôle budgétaire", difficulty: "Intermédiaire", duration: "12 min", service: "SPS / SASLP",
+      title: "Spécialité LGAF & Compensation intra-groupe (Groupe 36 vs 31)",
+      scenario: "En octobre, un besoin légal supplémentaire de **65'000 CHF** apparaît sur le **Groupe 36** (subventions & placements). Vous repérez trois poches de marge disponibles dans les budgets voisins : saurez-vous distinguer ce qui est légalement compensable en interne de ce qui exige un crédit supplémentaire ?",
+      tableHeaders: ["Poche budgétaire identifiée", "Groupe MCH2", "Marge (CHF)", "Statut LGAF"],
+      tableRows: [
+        ["Besoin urgent supplémentaire (placements)", "Groupe 36", "65'000", "À couvrir"],
+        ["Sous-consommation convention A", "Groupe 36", "30'000", "Même groupe"],
+        ["Sous-consommation convention B", "Groupe 36", "15'000", "Même groupe"],
+        ["Économie fournitures & IT courants", "Groupe 31", "40'000", "Autre groupe"]
+      ],
+      questions: [
+        "Quel montant maximal est **compensable en interne au sein du même Groupe 36** (virement autorisé) ?",
+        "Quel **crédit supplémentaire minimal** devez-vous solliciter (sans piocher illégalement dans le Groupe 31) ?"
+      ],
+      checks: [
+        { id: "compG36", label: "Compensation intra-groupe 36", unit: "CHF", expected: 45000, tol: 10 },
+        { id: "credSupp", label: "Crédit supplémentaire résiduel", unit: "CHF", expected: 20000, tol: 10 }
+      ],
+      solutionSteps: [
+        "**Compensation intra-groupe 36** = 30'000 + 15'000 = **45'000 CHF** (autorisée via virement interne documenté).",
+        "Les 40'000 CHF du **Groupe 31** relèvent d'une autre nature/spécialité : interdiction de transférer librement vers le Groupe 36 sans autorisation formelle.",
+        "**Crédit supplémentaire minimal** = 65'000 − 45'000 = **20'000 CHF**."
+      ],
+      managerNote: "Présenter exactement ce calcul à la DGOCEJ prouve votre rigueur : vous maximisez d'abord les marges légitimes du Groupe 36 avant de demander seulement 20'000 CHF (et non 65'000 CHF) en crédit complémentaire.",
+      pitfall: "Considérer que le budget global est fongible entre groupes de comptes (`31` vers `36` ou `30` vers `5x`)."
+    },
+    {
+      id: "exo-15", num: 15, category: "Audit financier, SCI & AIMP", difficulty: "Fondamental", duration: "10 min", service: "OCSIN / DOSI · LIPAD",
+      title: "Audit trimestriel des droits d'accès applicatifs (LIPAD)",
+      scenario: "Dans le cadre du SCI et de la protection des données sensibles (**LIPAD**), vous contrôlez les **200 comptes utilisateurs actifs** ayant accès aux dossiers enfants/familles des 4 services.",
+      tableHeaders: ["Type d'anomalie relevée (sur 200 comptes)", "Nombre de comptes"],
+      tableRows: [
+        ["Collaborateurs partis mais compte toujours actif", "9"],
+        ["Collaborateurs mutés gardant leurs anciens droits", "7"],
+        ["Comptes génériques / partagés sans titulaire", "5"],
+        ["Droits d'export massif non justifiés", "7"]
+      ],
+      questions: [
+        "Calculez le **nombre total d'anomalies** d'habilitation détectées.",
+        "Calculez le **taux de non-conformité (%)** sur les 200 comptes audités.",
+        "Définissez l'action corrective immédiate auprès d'OCSIN / DOSI et du/de la référent·e LIPAD."
+      ],
+      checks: [
+        { id: "nbAnom", label: "Nombre total d'anomalies", unit: "comptes", expected: 28, tol: 0 },
+        { id: "tauxNc", label: "Taux de non-conformité", unit: "%", expected: 14, tol: 0.2 }
+      ],
+      solutionSteps: [
+        "**Total anomalies** = 9 + 7 + 5 + 7 = **28 comptes non conformes**.",
+        "**Taux de non-conformité** = 28 ÷ 200 × 100 = **14,0 %** (critique sur des données sensibles LIPAD !)."
+      ],
+      managerNote: "Révocation prioritaire des 9 comptes de sortants et 5 comptes partagés dans la journée, vérification des journaux d'accès (logs), notification au/à la référent·e LIPAD et verrouillage obligatoire dans la check-list de sortie RH.",
+      pitfall: "Tolérer des comptes génériques partagés (« accueil@… ») qui détruisent toute traçabilité individuelle en cas d'incident."
+    },
+    {
+      id: "exo-16", num: 16, category: "Audit RH & Masse salariale", difficulty: "Avancé", duration: "12 min", service: "RH DIP / SEASP",
+      title: "Arrêt longue durée (LTrait / IJM) & Surcoût net de remplacement",
+      scenario: "Un poste Classe 18 budgété à **11'000 CHF/mois chargés** est en arrêt maladie longue durée à 100 % pendant **10 mois**. L'assurance perte de gain / IJM rembourse **80 %** du salaire maintenu. Pour éviter la rupture de service, vous engagez un remplacement temporaire coûtant **95'000 CHF chargés** sur la même période.",
+      tableHeaders: ["Élément financier (10 mois)", "Montant / Règle"],
+      tableRows: [
+        ["Salaire chargé maintenu (budget initial)", "10 × 11'000 = 110'000 CHF"],
+        ["Taux de remboursement assurance IJM / LAA", "80 % du salaire maintenu"],
+        ["Coût total du remplacement temporaire", "95'000 CHF"]
+      ],
+      questions: [
+        "Calculez le montant des **indemnités IJM / LAA récupérées** sur 10 mois.",
+        "Calculez le **surcoût net final pour le budget** par rapport au poste initialement voté (`110'000 CHF`)."
+      ],
+      checks: [
+        { id: "recupIjm", label: "Indemnités IJM récupérées", unit: "CHF", expected: 88000, tol: 10 },
+        { id: "surcoutNet", label: "Surcoût net vs budget initial", unit: "CHF", expected: 7000, tol: 10 }
+      ],
+      solutionSteps: [
+        "**Indemnités IJM récupérées** = 110'000 × 0,80 = **88'000 CHF**.",
+        "Coût réel net supporté par l'État = 110'000 (maintenu) − 88'000 (IJM) + 95'000 (remplaçant) = **117'000 CHF**.",
+        "**Surcoût net vs budget initial** = 117'000 − 110'000 = **7'000 CHF** (soit `95'000 − 88'000`)."
+      ],
+      managerNote: "C'est l'erreur classique lors des revues RH : croire que le remplaçant coûte +95'000 CHF de dépassement alors que la récupération IJM couvre déjà 88'000 CHF. Vérifiez chaque trimestre que les recettes IJM sont bien imputées dans le bon compte !",
+      pitfall: "Oublier le délai de carence réel ou retarder la déclaration d'arrêt auprès de l'assurance, ce qui bloque la trésorerie."
     }
   ];
 

@@ -1485,3 +1485,195 @@ html[data-theme="light"] .audio-mini-bar {
   color: var(--ch-red);
   font-size: 12.5px;
 }
+
+/* Correctif global : éviter display:flex sur .bullet-list li contenant <strong> inline */
+.bullet-list li {
+  display: block;
+  position: relative;
+  padding-left: 14px;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.bullet-list li::before {
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  margin-top: 0;
+}
+
+/* Scorecard de compatibilité Poste 2541 */
+.compat-card {
+  padding: 20px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--stroke-strong);
+  display: grid;
+  gap: 18px;
+}
+.compat-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+}
+.compat-score-ring {
+  --score: 82;
+  width: 108px;
+  height: 108px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: conic-gradient(var(--mint) calc(var(--score) * 1%), var(--surface-soft) 0);
+  display: grid;
+  place-items: center;
+  padding: 9px;
+}
+.compat-score-ring > div {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.compat-score-ring strong {
+  font-size: 24px;
+  line-height: 1;
+  color: var(--text);
+}
+.compat-score-ring span {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.compat-summary {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.compat-bars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+.compat-pillar {
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  border: 1px solid var(--stroke);
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+.compat-pillar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.compat-pillar-top strong {
+  font-size: 13px;
+  color: var(--text);
+}
+.compat-pillar-val {
+  font-size: 11.5px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.compat-pillar-val.is-high { color: var(--mint); }
+.compat-pillar-val.is-mid { color: #f59e0b; }
+.compat-pillar-val.is-low { color: var(--ch-red); }
+html[data-theme="light"] .compat-pillar-val.is-mid { color: #b45309; }
+.compat-bar-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  overflow: hidden;
+}
+.compat-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+.compat-bar-fill.is-high { background: linear-gradient(90deg, var(--mint), #38bdf8); }
+.compat-bar-fill.is-mid { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.compat-bar-fill.is-low { background: linear-gradient(90deg, var(--ch-red), #fb7185); }
+.compat-pillar-proof {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+.compat-pillar-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px dashed var(--stroke);
+}
+.compat-pillar-foot small {
+  font-size: 11.5px;
+  color: var(--muted);
+  flex: 1 1 160px;
+}
+
+/* Kit Day 1 — Livrables, Modèles & Crises */
+.step-cards.day1-steps {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
+.day1-deliverable {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface-soft);
+  border: 1px solid var(--stroke);
+  font-size: 12px;
+  color: var(--text-soft);
+}
+.day1-deliverable strong { color: var(--mint); }
+.day1-tpl-pre {
+  margin: 0;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  border: 1px solid var(--stroke);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+.crisis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.crisis-card {
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-width: 0;
+}
+.crisis-reveal {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  border: 1px solid var(--stroke);
+  border-left: 3px solid var(--mint);
+  display: grid;
+  gap: 10px;
+}

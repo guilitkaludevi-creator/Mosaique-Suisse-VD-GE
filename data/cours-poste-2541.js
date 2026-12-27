@@ -19,7 +19,7 @@
       salaryClass: "Classe 20 (échelle État de Genève — ordre indicatif ~105'000 à 145'000 CHF brut/an à 100 % selon annuités LTrait)",
       published: "18 décembre 2026",
       deadline: "17 janvier 2027",
-      startDate: "1er juin 2027",
+      startDate: "1er juin 2027 (disponibilité proposée : 1er juillet 2027 — Scénario B)",
       location: "Route des Jeunes 1E – 1227 Les Acacias (Genève)",
       url: "https://www.ge.ch/offres-emploi-etat-geneve/liste-offres/2541",
       missions: [
@@ -42,106 +42,128 @@
       ]
     },
 
+    compatibility: {
+      overallScore: 82,
+      previousScore: 65,
+      summary: "Votre profil actualisé (bilan MAS complet, contrats signés vérifiés et maîtrise documentée de MCH2/LGAF/SCI/AIMP) cumule près de **4,5 ans d'expérience opérationnelle et d'encadrement** et couvre déjà fortement les piliers Finances, SI, RH et Gouvernance. Deux leviers restent à consolider en situation réelle pour atteindre **> 95 % d'opérationnalité Day 1** : la pratique directe du droit public genevois (LPAC/LIPAD/AIMP) et la prise en main de **SAP Secteur public État de Genève**.",
+      pillars: [
+        { label: "Formation & Diplôme (Licence Éco-Gestion + M2 MES)", score: 95, status: "Très fort", proof: "Adéquation directe avec l'exigence Bachelor HEG / Licence gestion admin & financière (fin cours M2 : 18 juin 2027).", nextStep: "Valoriser l'attestation de scolarité M2 et le relevé M1 dans le dossier PDF.", targetTab: "diagnostic" },
+        { label: "Processus, Data & Interface SI (OCSIN / DOSI)", score: 95, status: "Différenciant", proof: "Déploiement NetVie/NetSoins, formation interne 2 h (4 métiers), 9 web apps terrain documentées (SAV/MCO), Power BI, migration FOO vers Teams.", nextStep: "Se familiariser avec la gouvernance AMOA État de GE (tickets OCSIN/DOSI).", targetTab: "ocej" },
+        { label: "RH, Plannings & Conduite du changement", score: 90, status: "Très fort", proof: "Planning plateforme (cycles 6 sem., tranches M1/M2/M3, CSE, ~34 vac./m. économisées), immersion 4 jours, absentéisme 26,7 %.", nextStep: "Transposer vos réflexes CCN 51/CSE au cadre statutaire LPAC/EED.", targetTab: "rh-quiz" },
+        { label: "Finances, Budget & Contrôle analytique", score: 85, status: "Solide", proof: "Analyse déficit > 1 M€, coût réel ETP/vacants, PPI 5 ans, facturation CEGI, audit Resid-ESMS, obtention effective d'un CNR.", nextStep: "Automatiser la lecture en 6 classes MCH2 et disponible réel (exercices 1–6, 13–14).", targetTab: "mch2" },
+        { label: "Qualité, Risques & Reporting (Rapport d'activité)", score: 85, status: "Solide", proof: "Règlement de fonctionnement, DUERP, Ageval, inspection ARS, coordination Rapport d'activité 2025–2026 & responsabilité confiée pour 2027.", nextStep: "Formaliser une matrice RCM COSO et la séparation des 4 fonctions.", targetTab: "sci" },
+        { label: "Écosystème OCEJ & Public vulnérable", score: 80, status: "Bon", proof: "Expérience quotidienne handicap/enfance/familles, état des lieux CAA (48 résidents), ActioMas, mémoire conceptuel Vaujany.", nextStep: "Mémoriser les flux financiers et KPIs propres à SASLP, SASAJ, SPS et SEASP.", targetTab: "ocej" },
+        { label: "Droit public GE & Marchés publics (LPAC / LIPAD / AIMP)", score: 60, status: "À ancrer", proof: "Bases théoriques acquises (LGAF, LPAC, LTrait Classe 20, LIPAD, seuils AIMP/simap.ch) + culture RGPD/CNIL.", nextStep: "Passer le MOOC CNIL RGPD et réviser les cas AIMP / LIPAD (exos 9 & 15).", targetTab: "rh-quiz" },
+        { label: "Pratique directe Administration GE & SAP État", score: 55, status: "Priorité Day 1", proof: "Maîtrise d'Excel avancé, Power BI et bases SAP, mais première expérience dans l'administration cantonale genevoise.", nextStep: "Travailler le Playbook SAP (FM/PSM), le plan 30/60/90 jours et les 5 modèles Day 1.", targetTab: "day1" }
+      ]
+    },
+
     folderAudit: {
       acquired: [
         {
           domain: "Comptabilité, Finance & Budget santé (Acquis fort)",
           source: "Licence Éco-Gestion Santé & Master 2 MES (IAE Paris-Est)",
           proof: "EPRD, PGFP, bilan, compte de résultat, CAF, comptabilité analytique, coûts complets/partiels et BFR normatif.",
-          pitch: "Vous maîtrisez déjà parfaitement la logique budgétaire, analytique et le contrôle de gestion — il faut simplement traduire vos réflexes **PCG/EPRD** en **MCH2/LGAF**."
+          pitch: "Vous maîtrisez déjà parfaitement la logique budgétaire, analytique et le contrôle de gestion — il suffit de traduire vos réflexes **PCG/EPRD** en **MCH2/LGAF**."
         },
         {
-          domain: "Diagnostic financier & plan de redressement réel",
+          domain: "Diagnostic financier, CNR obtenu & Resid-ESMS",
           source: "Expérience Adjoint de direction — secteur médico-social",
-          proof: "Diagnostic financier d'un déficit multi-structures médico-social (> 1 M€), suivi mensuel ETP/masse salariale et montage d'un dossier de financement **CNR**.",
-          pitch: "Preuve terrain rarissime pour un jeune diplômé : vous savez lire un déficit, relier ETP et masse salariale, et défendre une ressource financière."
+          proof: "Diagnostic d'un déficit multi-structures (**> 1 M€**), coût réel des postes vacants, **PPI 5 ans**, facturation **CEGI**, audit/rattrapage **Resid-ESMS** et montage **CNR/PAI ayant abouti à l'obtention effective d'un Crédit Non Reconductible (CNR)**.",
+          pitch: "Preuve rare dès le début de carrière : vous savez défendre une ressource publique, fiabiliser une base tutelles et chiffrer un plan de redressement."
         },
         {
-          domain: "Pilotage RH, Plannings & Absentéisme",
+          domain: "Pilotage RH, Plannings plateforme & Immersion terrain",
           source: "Expérience Adjoint de direction — RH & planification 24/7",
-          proof: "Diagnostic absentéisme (26,7 %, concentration des arrêts) + **refonte complète des plannings AS** dans le respect des étapes procédurales (~34 vacations/mois économisées) + enquête participative smartphone.",
+          proof: "Diagnostic absentéisme (**26,7 %, concentration des arrêts**) + refonte planning **logique de plateforme** (MAS, AJ, MDRA — tranches M1/M2/M3, cycles 6 sem., **passage CSE**, enquête anonyme, ~34 vac./m. économisées) + **immersion 4 jours** en unité AS (travail prescrit vs réel).",
           pitch: "Répond directement à la dimension **RH, allocation des ressources et pilotage participatif** du poste 2541."
         },
         {
-          domain: "Interface SI / Informatique métier & Data",
+          domain: "Pilotage SI NetVie, Formation interne & Migration Teams",
           source: "Master 2 MES (SI) & pilotage applicatif médico-social",
-          proof: "Pilotage du déploiement **NetVie/NetSoin** (formation interne créée et animée, tutoriels différenciés, support N1), Borne interactive (RGPD/droit à l'image), suite d'applications web internes et Power BI.",
-          pitch: "Atout énorme pour jouer le rôle d'**interface métier auprès de l'OCSIN et de la DOSI** !"
+          proof: "Pilotage **NetVie/NetSoins** (lien **SERAPHIN-PH** & **DLU**), **atelier de formation interne de 2 h pour 4 corps de métier**, structuration du plan d'action annuel **FOO** avec **migration d'Excel vers Microsoft Teams** et plans d'accompagnement automatisés.",
+          pitch: "Atout majeur pour jouer le rôle d'**interface métier (AMOA) auprès de l'OCSIN et de la DOSI**."
         },
         {
-          domain: "Conduite du changement & posture participative",
-          source: "Master 2 MES — Transformation des organisations & RH",
-          proof: "Dimensions fonctionnelle / politique / culturelle (Dumond), Crozier & Friedberg, TAM (Davis), audit social et réorganisation de services.",
-          pitch: "Parfait pour « **s'affirmer avec doigté** dans un environnement complexe » face à 4 chef·fe·s de service autonomes."
+          domain: "Suite applicative terrain & Documentation de passation",
+          source: "Portfolio technique & maintenance continue (MCO/SAV)",
+          proof: "Conception, déploiement et suivi d'applications web/mobiles sécurisées RGPD (planning temps réel SharePoint, onboarding, heures sup/Octime, stocks pharmacie BDPM/ANSM, repas/compta, don mobilier RSE), **documentées techniquement pour assurer la passation**.",
+          pitch: "Preuve concrète d'esprit structuré, d'innovation pragmatique et de **sens de la continuité de service**."
         },
         {
-          domain: "Logistique, Flux & Indicateurs de service",
-          source: "Master 2 MES (Gestion des flux) & coordination opérationnelle",
-          proof: "Taux de service OTIF, efficience logistique, outils de suivi des commandes & flux nursing, trames de collecte du Rapport d'activité annuel.",
-          pitch: "Directement transférable au pilotage des interfaces avec la **Direction logistique du DIP** et aux indicateurs quantitatifs/qualitatifs."
+          domain: "Gouvernance, Risques, Inclusion & Rapport d'activité 2027",
+          source: "Expérience médico-sociale — Qualité & Instances",
+          proof: "Règlement de fonctionnement, **DUERP**, **Ageval** (EI/FOO), préparation **inspection ARS**, instances (CODIR, COPIL, CVS), **état des lieux CAA en 3 volets (48 résidents)**, *ActioMas*, **coordination du Rapport d'activité 2025–2026 et responsabilité confiée de la production du rapport d'activité 2027**.",
+          pitch: "Vous savez produire un reporting institutionnel fiable et préparer des contrôles de tutelle sans impro."
         },
         {
-          domain: "Connaissance du public enfance / handicap vulnérable",
-          source: "Expérience médico-sociale (adultes, jeunes & familles)",
-          proof: "Expérience quotidienne auprès de publics vulnérables (adultes et jeunes en situation de handicap), familles, FALC, CAA et préparation d'inspections de tutelle.",
-          pitch: "Vous comprenez déjà le sens des missions **protection, pédagogie spécialisée (SPS) et lieux de placement (SASLP)**."
+          domain: "Conduite du changement & Recherche appliquée M2",
+          source: "Master 2 MES — Mémoire conceptuel & Sociologie des organisations",
+          proof: "Mémoire conceptuel *« Co-construction et appropriation des outils numériques en établissement médico-social »* (modèle **F.-X. de Vaujany** : rationnel, sociopolitique, psychocognitif), Crozier & Friedberg, TAM.",
+          pitch: "Parfait pour **« s'affirmer avec doigté »** face à 4 chef·fe·s de service autonomes."
+        },
+        {
+          domain: "Pilotage de flux nationaux sous KPIs (Agent de Maîtrise)",
+          source: "Expérience antérieure vérifiée — TRUSK (sept. 2022 – juin 2025)",
+          proof: "**Dispatcher statut Agent de Maîtrise (CDI)** : dispatch national J+1/temps réel, objectifs chiffrés (courses décalées **< 1,5 %**, traitement incidents **< 3–5 min**, respect process **> 90 %**, maîtrise des coûts de subvention, suivi qualité Typeform) et recrutement prestataires.",
+          pitch: "Renforce votre légitimité sur la durée (**~4,5 ans cumulés**), la culture KPI et la maîtrise opérationnelle des coûts."
+        },
+        {
+          domain: "Service public, Bilingue Anglais C1 & Gestion documentaire",
+          source: "Expériences vérifiées (La Poste, Sitel, PAPREC, McDonald's) & TOEIC",
+          proof: "Relation client **bilingue anglais pro (C1 / TOEIC 935)**, accueil d'usagers en difficulté & tenue de caisse/guichet (**La Poste**), courrier multi-sites & **documents comptables fournisseurs** (**PAPREC**), normes hygiène/sécurité HACCP (**McDonald's**).",
+          pitch: "Garantit rigueur, confidentialité, polyvalence et aisance face aux publics vulnérables et partenaires internationaux."
         }
       ],
       gaps: [
         {
+          topic: "Pratique directe de SAP Secteur public (FI / CO / FM-PSM / MM)",
+          urgency: "Priorité Day 1",
+          why: "L'État de Genève pilote ses engagements, centres financiers et contrôles de crédit dans **SAP**. Maîtriser la chaîne **DA → BC → GR → IR** et les centres financiers dès le jour 1 accélère immédiatement votre intégration.",
+          targetTab: "day1"
+        },
+        {
           topic: "Comptabilité publique suisse MCH2 & LGAF (D 1 05)",
           urgency: "Critique",
-          why: "Vos cours M2/L3 portent sur le PCG/M22/EPRD français. À l'État de Genève, tout repose sur **MCH2** (6 classes, compte de résultats 3 échelons, investissements) et la **LGAF** (frein au déficit, PFI, vote Grand Conseil).",
+          why: "Traduire définitivement vos automatismes PCG/EPRD en **6 classes MCH2**, compte de résultats à 3 échelons, activation Classe 5 vs fonctionnement Classe 3, **frein au déficit** et **douzièmes provisoires**.",
           targetTab: "mch2"
         },
         {
           topic: "Contrôle budgétaire d'État (Engagé / Disponible / Forecast)",
           urgency: "Critique",
-          why: "Il faut maîtriser la mécanique des **crédits votés**, engagements comptables, crédits supplémentaires, reports de crédits et douzièmes provisoires.",
+          why: "Maîtriser le **disponible réel** (`Voté − Réalisé − Engagé`), la spécialité LGAF (compensations intra-groupe), la décomposition volume/prix et le forecast corrigé des saisonnalités.",
           targetTab: "budget"
         },
         {
           topic: "Système de Contrôle Interne (SCI / COSO) & Audit public GE",
           urgency: "Critique",
-          why: "L'offre exige explicitement la mise en place du **SCI**. Vos dossiers abordent la qualité HAS/AgEval, pas encore **COSO**, la **séparation des 4 fonctions**, la matrice **RCM**, le **SAI** ni la **Cour des comptes GE**.",
-          targetTab: "sci"
-        },
-        {
-          topic: "Référentiel de processus (SIPOC / BPMN / RACI) & diagnostic admin",
-          urgency: "Élevé",
-          why: "Attendu central de l'offre : tenir à jour le référentiel des processus admin et financiers et repérer les dysfonctionnements.",
+          why: "Savoir bâtir une matrice **RCM** concrète, vérifier la **séparation des 4 fonctions**, auditer une facturation ou des droits d'accès et préparer un passage du **SAI** ou de la **Cour des comptes GE**.",
           targetTab: "sci"
         },
         {
           topic: "Marchés publics suisses (AIMP 2019 / RMP Genève)",
-          urgency: "Élevé",
-          why: "Tout achat de prestations IT, logistique ou fournitures au DIP obéit aux seuils AIMP (gré à gré, invitation, sélective, ouverte). Absent de vos dossiers français.",
+          urgency: "À automatiser",
+          why: "Appliquer sans hésiter les seuils cantonaux (gré à gré, invitation, ouverte/sélective `simap.ch`) et repérer tout fractionnement artificiel (notamment achats IT/logistique).",
           targetTab: "sci"
         },
         {
           topic: "Écosystème exact DIP / DGOCEJ / SASLP / SASAJ / SPS / SEASP",
           urgency: "Critique",
-          why: "Impossible d'être crédible en entretien sans connaître le mandat, le public, les flux financiers et les indicateurs de chacun des **4 services** dont vous serez l'administrateur·trice.",
-          targetTab: "ocej"
-        },
-        {
-          topic: "Gouvernance IT cantonale (OCSIN / DOSI) & Logistique DIP",
-          urgency: "Élevé",
-          why: "Vous savez déployer NetVie, mais vous devez maîtriser le rôle de **répondant métier (AMOA)** face aux entités IT officielles de l'État de Genève (**OCSIN** & **DOSI**).",
+          why: "Connaître dès la semaine 1 le mandat, les volumes, les risques financiers et les KPIs de chacun des **4 services** du périmètre ainsi que le rôle exact d'**OCSIN / DOSI / Logistique DIP**.",
           targetTab: "ocej"
         },
         {
           topic: "Droit public genevois (LPAC / LTrait / LIPAD / CPEG)",
           urgency: "Critique",
-          why: "Vous n'êtes ni sous le Code du travail français ni sous une CCT privée : la fonction publique cantonale obéit à **LPAC, RPAC, LTrait (Classe 20), LPA, LIPAD et CPEG**.",
+          why: "Distinguer clairement fonction publique cantonale et droit privé : **LPAC/RPAC** (période probatoire 2 ans, EED, droit d'être entendu), **LTrait Classe 20**, **CPEG**, **IJM/LAA** et protection des données sensibles **LIPAD**.",
           targetTab: "rh-quiz"
         }
       ],
       applicationStrategy: [
-        "**Échéance impérative : 17 janvier 2027** — Postulation **exclusivement via le portail en ligne ge.ch** (dossiers papier, mail ou incomplets automatiquement refusés !).",
-        "**Pièces PDF complètes obligatoires** : CV format suisse, lettre de motivation ciblée (1 page reliant M2/médico-social à SASLP-SASAJ-SPS-SEASP), **copies de diplômes** (Licence Éco-Gestion + attestation scolarité M2) et **certificats d'employeurs / attestations d'alternance**.",
-        "**Stratégie sur le critère '3 à 5 ans d'expérience'** : cumulez et chiffrez votre parcours (direction adjointe en alternance, diagnostic déficit > 1 M€, refonte plannings AS, déploiement SI, missions L3/M1/M2) et soulignez votre double compétence rare *Finance/Contrôle + Data/SI + Santé/Social*.",
-        "**Entrée en fonction : 1er juin 2027** — Vérifiez la compatibilité avec votre soutenance / fin de contrat d'alternance M2 (possible demande d'aménagement ou de fin anticipée si retenu)."
+        "**Échéance impérative : 17 janvier 2027** — Postulation **exclusivement en ligne sur ge.ch** (dossiers papier, mail ou incomplets automatiquement écartés).",
+        "**Dossier PDF complet** : CV suisse **2 pages**, Lettre de motivation **1 page**, **Portfolio des 12 applications live**, copies de diplômes (Licence Éco-Gestion + attestation scolarité M2 + TOEIC 935) et certificats/attestations d'employeurs (**Fondation, TRUSK, Sitel, La Poste, PAPREC, McDonald's**).",
+        "**Scénario B validé pour la prise de fonction** : fin des cours M2 le **18 juin 2027**, disponibilité proposée dès le **1er juillet 2027** (rupture amiable anticipée après passation ordonnée de vos dossiers et outils).",
+        "**Objectif avant entretiens & Day 1** : viser **> 85 % sur les 18 QCM** et **16 / 16 exercices corrigés**, plus la lecture fluide du **Kit Day 1 (plan 30/60/90, SAP, modèles et crises)**."
       ]
     },
 
@@ -262,6 +284,260 @@
       ]
     },
 
+    day1Kit: {
+      roadmap306090: [
+        {
+          phase: "Semaine 1",
+          title: "Prise de repères & Posture",
+          goals: [
+            "Rencontrer la hiérarchie DGOCEJ (Finances & Contrôle de gestion) pour valider les **priorités à 90 jours** et les délégations de signature écrites.",
+            "Obtenir les accès **SAP (lecture/extraction)**, SharePoint, outils de reporting et annuaire **OCSIN / DOSI / RH & Logistique DIP**.",
+            "Lire le **budget voté en cours**, les derniers comptes/commentaires d'écarts, l'organigramme des **4 services** et les éventuels rapports **SAI / Cour des comptes**."
+          ],
+          deliverable: "Fiche de cadrage 1 page validée (mandat, délégations, contacts clés, échéances critiques)."
+        },
+        {
+          phase: "J+8 → J+30",
+          title: "Écoute des 4 services & Cartographie",
+          goals: [
+            "Mener un entretien individuel d'1 h avec chaque chef·fe de service (**SASLP, SASAJ, SPS, SEASP**) : irritants admin, facturations sensibles, dossiers urgents, projets IT/locaux.",
+            "Recenser les **contrats et engagements fermes majeurs** (placements, subventions, prestations externes) et repérer les zones de risque (double saisie, dépendance à une personne).",
+            "Identifier les **échéances de l'année** : clôture, élaboration budget N+1, rapports d'activité, renouvellements de droits **LIPAD**."
+          ],
+          deliverable: "Cartographie rapide des risques financiers/RH/SI par service + liste des 5 irritants prioritaires."
+        },
+        {
+          phase: "J+31 → J+60",
+          title: "Quick wins, Cadence & Garde-fous",
+          goals: [
+            "Instaurer un **point mensuel structuré de 45 min** avec chaque service (format unique : budget, ETP/absences, urgences SCI/AIMP, tickets SI/logistique).",
+            "Livrer **1 tableau de bord mensuel automatisé** (Excel / Power BI relié aux exports SAP) : Voté / Réalisé / Engagé / Disponible / Forecast.",
+            "Sécuriser immédiatement les **2–3 contrôles SCI critiques** : séparation des 4 fonctions, suivi cumul annuel fournisseurs **AIMP**, check-list justificatifs subventions."
+          ],
+          deliverable: "Tableau de bord consolidé V1 + calendrier de pilotage mensuel partagé + 3 procédures clés stabilisées."
+        },
+        {
+          phase: "J+61 → J+90",
+          title: "1er Forecast, V1 SCI/RCM & Référentiel",
+          goals: [
+            "Présenter le **1er atterrissage annuel (Forecast)** commenté (effets volume vs prix, pistes de compensation, alertes éventuelles).",
+            "Déployer la **V1 de la matrice RCM (SCI)** et les **3 premières fiches processus SIPOC/RACI** validées avec les services et fonctions support.",
+            "Établir avec **OCSIN / DOSI** la feuille de route trimestrielle des besoins SI et la revue des droits d'accès sensibles (**LIPAD**)."
+          ],
+          deliverable: "Dossier trimestriel DGOCEJ complet (Forecast + RCM V1 + référentiel processus + backlog SI priorisé)."
+        }
+      ],
+      annualCalendar: [
+        { period: "Janv. – Fév.", finances: "Ouverture crédits N (ou douzièmes provisoires), clôture N−1, écritures transitoires (cut-off).", rh: "Clôture heures/absences N−1, entretiens d'évaluation (EED), suivi annuités LTrait.", sciSi: "Collecte données **Rapport d'activité**, revue annuelle des droits applicatifs LIPAD." },
+        { period: "Mars – Mai", finances: "Finalisation comptes annuels, explication écarts, 1er suivi trimestriel (T1) & lancement cadrage budget N+1.", rh: "Bilan absentéisme & ETP, arbitrages remplacements, recensement besoins formation.", sciSi: "Rédaction & validation **Rapport d'activité**, mise à jour cartographie des risques & RCM." },
+        { period: "Juin – Juil.", finances: "**Forecast mi-année (M6)**, arbitrage demandes N+1 des 4 services (obligatoire vs souhaitable), alerte crédits.", rh: "Prévision entrées/sorties rentrée scolaire (critique SPS!), suivi vacances et continuité.", sciSi: "Priorisation demandes budgétaires IT auprès d'OCSIN / DOSI et besoins locaux Logistique DIP." },
+        { period: "Août – Sept.", finances: "Consolidation finale projet de budget N+1 DGOCEJ/DIP, réponses aux questions techniques.", rh: "Intégration nouveaux collaborateurs (onboarding, accès, confidentialité LIPAD).", sciSi: "Audit flash facturation placements (SASLP/SPS) et contrôle cumul annuel **AIMP**." },
+        { period: "Oct. – Nov.", finances: "Suivi M9/M10, gel éventuel des dépenses non urgentes, vérification des engagements ouverts avant clôture.", rh: "Préparation plan de formation N+1, revue des postes vacants et fins de période probatoire (LPAC).", sciSi: "Tests périodiques **SCI**, suivi recommandations **SAI / Cour des comptes**, préparation cut-off." },
+        { period: "Décembre", finances: "Bouclement opérationnel : réception dernières factures, recensement passifs transitoires & provisions.", rh: "Validation soldes congés/heures, contrôle paie 13e salaire & absences longue durée.", sciSi: "Gel des bons de commande non essentiels, archivage pistes d'audit et calendrier N+1." }
+      ],
+      sapPlaybook: {
+        intro: "À l'État de Genève, la gestion budgétaire et financière publique s'appuie sur l'écosystème **SAP (FI / CO / FM-PSM / MM / HR)**. Même sans connaître les codes transactionnels exacts avant votre arrivée, maîtriser ces **6 objets fondamentaux** vous rend immédiatement autonome avec les contrôleurs et comptables du DIP.",
+        concepts: [
+          { code: "FM / PSM", name: "Centre financier", role: "Identifie l'unité budgétaire responsable (ex. SASLP, SASAJ, SPS, SEASP). C'est votre axe principal de filtrage dans tous les exports." },
+          { code: "MCH2 / FI", name: "Compte budgétaire / Nature", role: "Relie chaque écriture au plan MCH2 : `30` Personnel, `31` Biens & services, `33` Amortissements, `36` Subventions/transferts, `42/46` Revenus, `5x` Investissements." },
+          { code: "CO", name: "Centre de coûts", role: "Permet l'analyse analytique fine (ex. coût par unité, par mesure SPS ou par programme) pour vos notes d'aide à la décision." },
+          { code: "PS / Ordre", name: "Ordre interne / Projet (Classe 5)", role: "Suit les enveloppes pluriannuelles d'investissement (projets IT OCSIN, aménagements locaux) séparément du fonctionnement annuel." },
+          { code: "MM → FI", name: "Chaîne DA → BC → GR → IR", role: "**DA** (Demande d'achat) → **BC** (Bon de commande = **Engagé**) → **GR** (Réception / service fait = **Bon à payer**) → **IR** (Facture comptabilisée = **Réalisé**)." },
+          { code: "HR / AIMP", name: "Suivi ETP & Cumul fournisseur", role: "Croise les ETP autorisés/réalisés (paie/absences) et le cumul annuel par fournisseur pour bloquer tout fractionnement **AIMP**." }
+        ],
+        excelReflexes: [
+          "**Toujours réconcilier** vos extractions mensuelles : `Voté − Réalisé (IR) − Engagé ouvert (BC non facturés) = Disponible réel`.",
+          "**Isoler les lignes non linéaires** (13e salaire, subventions uniques, licences annuelles, factures trimestrielles) dans une colonne *Nature : Récurrent / Ponctuel* avant de calculer un Forecast.",
+          "**Traiter les engagements dormants** : chaque trimestre, nettoyer les vieux BC ouverts obsolètes qui immobilisent inutilement du budget disponible.",
+          "**Générer un identifiant unique `Fournisseur + Catégorie`** (Tableau croisé dynamique / Power Query) pour détecter en 10 secondes les cumuls approchant `150'000` ou `250'000 CHF` (AIMP).",
+          "**Conserver la piste d'audit** : figer chaque mois l'export source brut (`YYYY-MM_Export_SAP_Brut.xlsx`) séparément de l'onglet de retraite/retraitement et des commentaires."
+        ]
+      },
+      templates: [
+        {
+          id: "tpl-alerte-bud",
+          title: "1. Note d'alerte budgétaire & arbitrage DGOCEJ",
+          context: "À envoyer dès détection d'un écart projeté > ±5 % ou d'un risque de dépassement de crédit légal LGAF.",
+          content: `Objet : [ALERTE BUDGÉTAIRE] Service [SASLP/SASAJ/SPS/SEASP] — Risque d'écart [±XX'XXX CHF] (M[X]/202X)
+
+1. Constat chiffré (situation au [date])
+- Budget voté annuel (Compte [3x/5x] – Centre financier [code]) : [XXX'XXX] CHF
+- Réalisé cumulé : [XXX'XXX] CHF ([XX] %) | Engagé ferme : [XXX'XXX] CHF
+- Disponible réel actuel : [XXX'XXX] CHF
+- Atterrissage annuel estimé (Forecast corrigé) : [XXX'XXX] CHF → Écart projeté : [±XX'XXX] CHF
+
+2. Cause racine (Volume vs Prix / Ponctuel vs Récurrent)
+- Effet volume ([places / mandats / ETP]) : [±XX'XXX] CHF
+- Effet prix / tarif ou urgence : [±XX'XXX] CHF
+- Contexte métier : [explication factuelle en 2 phrases]
+
+3. Scénarios & recommandation (priorité respect LGAF)
+- Option A (recommandée) : [report / étalement / compensation intra-groupe validée de XX'XXX CHF]
+- Option B : [demande de crédit supplémentaire motivée selon LGAF]
+- Impact si inaction : [dépassement légal / interruption prestation]
+
+4. Décision souhaitée d'ici le [date] et mesures de suivi mensuel mises en place.`
+        },
+        {
+          id: "tpl-point-mensuel",
+          title: "2. Ordre du jour — Point mensuel chef·fe de service (45 min)",
+          context: "Cadence mensuelle constructive et participative avec chacun des 4 services du périmètre 2541.",
+          content: `POINT MENSUEL DE PILOTAGE — [SASLP / SASAJ / SPS / SEASP] (45 min)
+Participants : Chef·fe de service · Adjoint·e admin & finances (2541)
+
+1. Flash activité & enjeux terrain (10 min)
+- Volumes du mois (dossiers / placements / mandats / urgences) et signaux faibles équipes.
+
+2. Finances & contrôle budgétaire (10 min)
+- Revue Voté / Réalisé / Engagé / Disponible et écarts > ±5 %.
+- Engagements à venir (commandes > 10'000 CHF, alerte cumul AIMP) et factures à valider (bon à payer).
+
+3. Ressources humaines & effectifs (10 min)
+- ETP réalisés vs autorisés, postes vacants, arrêts longue durée / remplacements, formations & échéances LPAC.
+
+4. SCI, processus & risques (8 min)
+- Incidents, anomalies facturation/subventions, avancement des actions RCM ou audit SAI/Cour des comptes.
+
+5. Interfaces SI (OCSIN/DOSI) & Logistique DIP (5 min)
+- Tickets ouverts, droits d'accès départs/mutations (LIPAD), locaux et fournitures.
+
+6. Décisions, responsables & échéances avant le prochain point (2 min).`
+        },
+        {
+          id: "tpl-fiche-proc",
+          title: "3. Fiche Processus & Contrôle Interne (SIPOC + RACI + RCM)",
+          context: "Format standard léger (1 page) pour bâtir et maintenir le référentiel des processus exigé dans l'offre 2541.",
+          content: `FICHE PROCESSUS N° [PR-XXX] — [Intitulé exact]
+Service(s) concerné(s) : [SASLP / SASAJ / SPS / SEASP] | Version : v1.0 | Propriétaire (A) : [Rôle]
+
+A. Cadrage SIPOC
+- Fournisseurs (S) : [qui déclenche / fournit la pièce]
+- Entrées (I) : [demande, contrat, justificatif, décision]
+- Étapes clés (P) : 1. [...] → 2. [...] → 3. [...] → 4. [...] → 5. [...]
+- Sorties (O) : [paiement, autorisation, rapport, mise à jour SAP]
+- Bénéficiaires (C) : [service métier, DGOCEJ, famille, institution]
+
+B. Matrice RACI (1 seul A par étape !)
+- Étape 1 : R=[...] | A=[...] | C=[...] | I=[...]
+- Vérification séparation des 4 fonctions : Engagement ≠ Réception ≠ Compta ≠ Paiement [OK / À corriger]
+
+C. Contrôle clé RCM (COSO)
+- Risque majeur couvert : [erreur tarif, versement indu, fractionnement AIMP, accès LIPAD]
+- Contrôle (préventif/détectif) : [description précise] | Fréquence : [chaque dossier / mensuel / annuel]
+- Preuve conservée (piste d'audit) : [date, signature, pièce archivée, lieu de stockage]`
+        },
+        {
+          id: "tpl-amoa-si",
+          title: "4. Expression de besoin / Ticket AMOA vers OCSIN & DOSI",
+          context: "Pour traduire proprement un besoin métier des 4 services sans jargon flou et avec vérification LIPAD.",
+          content: `DEMANDE D'ÉVOLUTION / INCIDENT SI — [Nom application]
+Demandeur métier : [Service] | Répondant AMOA (2541) : [Nom] | Interlocuteur : [OCSIN / DOSI]
+Type : [Incident bloquant / Évolution métier / Habilitations] | Priorité : [P1 Critique / P2 Haute / P3 Normale]
+
+1. Problème ou besoin métier
+- Situation actuelle (impact concret : délai, double saisie, risque d'erreur) : [...]
+- Volume concerné : [nb utilisateurs / dossiers par mois]
+- Résultat attendu (critères de succès mesurables) : [...]
+
+2. Analyse LIPAD & Sécurité des données
+- Données personnelles sensibles (enfants/familles/santé) ? [Oui / Non]
+- Qui doit accéder (principe du moindre privilège) ? [Profils exacts]
+- Durée de conservation / journalisation / exports autorisés : [...]
+
+3. Contraintes calendrier, budget & recette
+- Échéance métier souhaitée (et justification légale/politique) : [...]
+- Budget / ligne MCH2 identifié (ou validation préalable requise) : [...]
+- Référent métier disponible pour les tests de recette (UAT) : [...]`
+        },
+        {
+          id: "tpl-rapport-act",
+          title: "5. Trame de Rapport d'activité annuel (pont MAS 2027 → OCEJ)",
+          context: "Structure prête à l'emploi capitalisant directement sur votre responsabilité du rapport d'activité 2027.",
+          content: `RAPPORT D'ACTIVITÉ ANNUEL [ANNÉE] — [Établissement / Périmètre 4 services]
+
+1. Édito de la direction & Faits marquants (1–2 pages)
+- Missions, chiffres repères de l'année, projets structurants et perspectives N+1.
+
+2. Activité & Indicateurs clés par pôle / service
+- Volumes réalisés vs prévus (places, mandats, autorisations, délais moyens, taux d'occupation).
+- Indicateurs qualitatifs (conformité, satisfaction usagers/partenaires, continuité de parcours).
+
+3. Bilan Ressources humaines & Qualité de vie au travail
+- Évolution ETP, absentéisme (court/long), mouvements, formations réalisées et dialogue social.
+
+4. Bilan Financier synthétique (vue MCH2 / budget)
+- Exécution budget voté vs réalisé, écarts majeurs expliqués (volume vs prix), investissements et financements obtenus.
+
+5. Qualité, Gestion des risques, SCI & Systèmes d'information
+- Événements indésirables / réclamations, contrôles internes réalisés, déploiements SI et protection des données (LIPAD/RGPD).
+
+6. Feuille de route & objectifs prioritaires N+1.`
+        }
+      ],
+      crisisScenarios: [
+        {
+          id: "cr-1", service: "SPS", title: "Dépassement brutal de 85'000 CHF annoncé fin septembre",
+          situation: "La cheffe du SPS vous appelle en urgence : de nouvelles mesures de pédagogie spécialisée indispensables pour des élèves à besoins particuliers vont faire dépasser l'enveloppe votée de 85'000 CHF d'ici décembre.",
+          reflexes: [
+            "1) **Vérifier immédiatement les faits dans SAP** : isoler le réalisé, l'engagé ouvert (y compris vieux BC dormants) et décomposer l'écart en **Volume vs Prix**.",
+            "2) **Geler les dépenses non urgentes** compensables dans le même groupe budgétaire et vérifier ce qui peut être légalement imputé sur N+1.",
+            "3) **Soumettre une note factuelle à la DGOCEJ sous 48 h** avec options chiffrées (compensation intra-groupe ou demande de crédit supplémentaire LGAF) — sans jamais dissimuler l'alerte ni bloquer la prise en charge d'un enfant."
+          ],
+          fatalMistake: "Dire « on signera et on verra à la clôture » (violation directe du principe de spécialité LGAF) ou refuser brutalement sans proposer de scénario."
+        },
+        {
+          id: "cr-2", service: "OCSIN / Logistique", title: "Demande de fractionner un achat IT en 3 bons de 90'000 CHF",
+          situation: "Un responsable vous propose de découper une prestation d'accompagnement logiciel (270'000 CHF) en trois commandes de 90'000 CHF auprès du même prestataire « pour aller plus vite sans simap.ch ».",
+          reflexes: [
+            "1) **Refuser fermement mais avec pédagogie** en rappelant l'interdiction stricte de fractionnement (**AIMP 2019** : seuil ouverte/sélective > 250'000 CHF pour les services).",
+            "2) **Contacter aussitôt la Logistique / Achats DIP et l'OCSIN** pour lancer la procédure conforme (ouverte/sélective sur simap.ch) ou vérifier si un contrat-cadre cantonal existe déjà.",
+            "3) **Tracer le conseil écrit** et sécuriser le suivi trimestriel cumul par fournisseur dans le contrôle budgétaire."
+          ],
+          fatalMistake: "Valider pour « arranger » l'équipe : risque de recours juridique, rapport critique de la Cour des comptes GE et responsabilité engagée."
+        },
+        {
+          id: "cr-3", service: "SEASP", title: "Ancien collaborateur ayant encore accès aux dossiers sensibles (LIPAD)",
+          situation: "Deux mois après un départ, vous découvrez lors d'une revue trimestrielle qu'un compte nominatif est toujours actif et peut consulter des rapports confidentiels de séparation parentale.",
+          reflexes: [
+            "1) **Demander la révocation immédiate** du compte auprès de l'OCSIN / DOSI et vérifier les journaux d'accès (logs) sur les 60 derniers jours.",
+            "2) **Notifier sans délai la hiérarchie et le/la référent·e LIPAD / cybersécurité** selon la procédure d'incident cantonale.",
+            "3) **Corriger le processus de sortie RH** : intégrer la désactivation IT obligatoire dans la check-list de départ (J0) et instaurer une revue trimestrielle automatisée."
+          ],
+          fatalMistake: "Désactiver discrètement le compte sans tracer l'incident ni informer le référent LIPAD."
+        },
+        {
+          id: "cr-4", service: "SASAJ", title: "Annonce d'un audit surprise du SAI dans 10 jours",
+          situation: "Le Service d'audit interne (SAI) annonce une revue des subventions SASAJ portant sur les 18 derniers mois et demande la preuve de la séparation des 4 fonctions et les comptes révisés des bénéficiaires.",
+          reflexes: [
+            "1) **Centraliser un dossier d'audit propre et indexé** (conventions, preuves de double signature, comptes bénéficiaires, rapprochements bancaires/SAP) en 72 h.",
+            "2) **Être transparent sur les faiblesses identifiées** avant la venue du SAI en présentant déjà un **plan de remédiation daté** (qui, quoi, échéance) et la matrice RCM.",
+            "3) **Désigner un point de contact unique** (vous) pour canaliser les demandes, garantir des réponses cohérentes et éviter de saturer les équipes métier."
+          ],
+          fatalMistake: "Tenter de « bricoler » a posteriori des validations non datées ou envoyer des pièces non vérifiées en ordre dispersé."
+        },
+        {
+          id: "cr-5", service: "SASLP & SEASP", title: "Tensions entre deux chef·fe·s de service (locaux & ETP)",
+          situation: "Lors d'une réunion commune, SASLP et SEASP s'opposent vivement sur la répartition de 2 bureaux vacants et d'un renfort administratif de 0,5 ETP.",
+          reflexes: [
+            "1) **Recadrer avec calme sur des critères objectifs** : charge mesurée en heures/dossiers, contraintes de confidentialité (**LIPAD** pour les entretiens SEASP) et impératifs légaux.",
+            "2) **Préparer une grille comparative neutre** en bilatérale avec chaque service (sans prendre parti émotionnellement) avant de la soumettre à l'arbitrage DGOCEJ.",
+            "3) **Formaliser la décision et ses critères** pour apaiser durablement les relations et prévenir le sentiment d'iniquité."
+          ],
+          fatalMistake: "Trancher « au plus pressant / au plus bruyant » sans données objectives, ce qui détériore votre crédibilité auprès des 4 services."
+        },
+        {
+          id: "cr-6", service: "DGOCEJ (Consolidé)", title: "Budget non voté au 1er janvier (douzièmes provisoires)",
+          situation: "Le Grand Conseil n'a pas encore voté le budget N au 1er janvier. Un prestataire vous demande de lancer dès février une prestation annuelle d'étude non obligatoire de 120'000 CHF.",
+          reflexes: [
+            "1) **Appliquer strictement la règle des douzièmes provisoires (LGAF)** : plafond mensuel de **1/12e du budget précédent** réservé aux dépenses indispensables et continuité légale.",
+            "2) **Différer la prestation non obligatoire** jusqu'au vote formel du budget (ou vérifier son caractère réellement indispensable par décision de direction).",
+            "3) **Communiquer clairement le calendrier aux 4 services** pour éviter des engagements prématurés non couverts."
+          ],
+          fatalMistake: "Engager des dépenses nouvelles ou discrétionnaires sur un budget non voté."
+        }
+      ]
+    },
+
     publicRhAndInterview: {
       publicLaw: [
         { law: "LPAC (B 5 05) & RPAC", title: "Loi générale relative au personnel de l'administration cantonale", detail: "Cadre statutaire des fonctionnaires genevois : nomination, droits & devoirs (secret de fonction, neutralité, fidélité), **période probatoire de 2 ans** (renouvelable 1 an), EED annuel, procédures disciplinaires et **droit d'être entendu**." },
@@ -280,7 +556,11 @@
         { q: "7. Comment collaborez-vous avec l'OCSIN et la DOSI en tant que répondant·e métier ?", strat: "Rôle d'**AMOA** : traduire les besoins métiers des 4 services en cahiers des charges clairs, prioriser les demandes, sécuriser les tests (recette) et droits **LIPAD**, former les utilisateurs et assurer le lien calendrier." },
         { q: "8. Quelle est votre lecture des enjeux RH et de la loi LPAC/LTrait à l'État de Genève ?", strat: "Montrer que vous distinguez le droit privé (CO/CCT) du statut public (**LPAC, période probatoire 2 ans, LTrait Classe 20, EED, droit d'être entendu, CPEG**) et valoriser votre gestion de l'absentéisme (diagnostic 26,7 % à la MAS)." },
         { q: "9. Vous n'avez pas encore 3 à 5 ans sur un poste équivalent dans l'administration genevoise. Comment nous rassurer ?", strat: "Répondre factuellement : votre expérience de terrain en direction adjointe/alternance (déficit -1,06 M€, RH, SI, CNR) vous rend opérationnel rapidement, et vous vous êtes **déjà formé activement** sur MCH2, LGAF, SCI, AIMP et l'écosystème OCEJ !" },
-        { q: "10. Quel achat est soumis à la procédure sur invitation selon l'AIMP ?", strat: "Rappeler les seuils indicatifs : gré à gré ≤ 150'000 CHF (fournitures/services), **invitation** jusqu'à 250'000 CHF (au moins 3 concurrents), **ouverte/sélective** > 250'000 CHF sur simap.ch — et interdiction absolue de fractionner !" }
+        { q: "10. Quel achat est soumis à la procédure sur invitation selon l'AIMP ?", strat: "Rappeler les seuils indicatifs : gré à gré ≤ 150'000 CHF (fournitures/services), **invitation** jusqu'à 250'000 CHF (au moins 3 concurrents), **ouverte/sélective** > 250'000 CHF sur simap.ch — et interdiction absolue de fractionner !" },
+        { q: "11. Comment organisez-vous la production d'un rapport d'activité fiable sur 4 services ?", strat: "Capitaliser sur votre **coordination du Rapport d'activité 2025–2026** et la **responsabilité confiée de la production du rapport 2027** à la Fondation : trames standardisées envoyées tôt, jalons clairs, contrôle croisé des chiffres avec RH/Finances et valorisation lisible pour les tutelles." },
+        { q: "12. En quoi votre expérience de Dispatcher Agent de Maîtrise chez TRUSK sert-elle ce poste public ?", strat: "Traduction directe : gestion de flux complexes en temps réel, **pilotage par KPIs chiffrés** (respect process > 90 %, incidents < 3–5 min, décalages < 1,5 %, maîtrise des coûts de subvention), outils de suivi (Notion/Trello/Excel) et rigueur opérationnelle." },
+        { q: "13. Un compte d'ancien collaborateur reste actif sur des dossiers SEASP sensibles (LIPAD). Votre réaction ?", strat: "Révocation immédiate via **OCSIN/DOSI**, revue des journaux d'accès (logs), signalement transparent au/à la référent·e **LIPAD** et à la hiérarchie, puis ajout d'un verrou obligatoire dans la check-list de sortie RH + revue trimestrielle des droits." },
+        { q: "14. Quelles sont vos 3 priorités concrètes sur les 90 premiers jours à la DGOCEJ ?", strat: "1) **J+1–30** : écoute des 4 chef·fe·s de service, prise en main SAP/délégations et cartographie des risques. 2) **J+31–60** : cadence mensuelle 45 min + tableau de bord automatisé (Voté/Engagé/Disponible). 3) **J+61–90** : 1er Forecast commenté, V1 matrice RCM/SCI et 3 premières fiches SIPOC/RACI." }
       ],
       quiz: [
         { q: "Que signifie le sigle MCH2 à l'État de Genève ?", opts: ["Modèle comptable harmonisé 2", "Mandat cantonal handicap 2", "Manuel contrôle hospitalier 2", "Marché collectif hébergement 2"], ans: 0, exp: "MCH2 est le référentiel comptable harmonisé utilisé par les cantons et communes suisses (classes 1 à 6)." },
@@ -294,7 +574,13 @@
         { q: "Qui sont les deux interlocuteurs IT officiels cités dans l'offre 2541 ?", opts: ["ANAP & ANS", "OCSIN & DOSI", "CARA & Abacus", "HUG & CHUV"], ans: 1, exp: "L'OCSIN (office cantonal IT transverse) et la DOSI (direction IT du DIP)." },
         { q: "Quelle loi genevoise régit le statut du personnel de l'administration cantonale ?", opts: ["CO art. 319", "CCT Santé 21", "LPAC (B 5 05)", "LIPPI"], ans: 2, exp: "LPAC (et son règlement RPAC) définit le statut public genevois ; la rémunération suit la LTrait (ici Classe 20)." },
         { q: "Quelle est la durée standard de la période probatoire à l'État de Genève (LPAC) ?", opts: ["3 mois", "6 mois", "1 an", "2 ans"], ans: 3, exp: "La période probatoire pour une nomination comme fonctionnaire est généralement de 2 ans (renouvelable 1 an)." },
-        { q: "Quelle loi genevoise protège les données particulièrement sensibles des enfants/familles dans le secteur public ?", opts: ["RGPD uniquement", "LIPAD (A 2 08)", "LAA", "LDAl"], ans: 1, exp: "La LIPAD encadre l'information du public, l'accès aux documents et la protection des données à Genève." }
+        { q: "Quelle loi genevoise protège les données particulièrement sensibles des enfants/familles dans le secteur public ?", opts: ["RGPD uniquement", "LIPAD (A 2 08)", "LAA", "LDAl"], ans: 1, exp: "La LIPAD encadre l'information du public, l'accès aux documents et la protection des données à Genève." },
+        { q: "Dans la chaîne achats SAP (MM → FI), quelle étape matérialise officiellement l'« Engagement » budgétaire ?", opts: ["Le bon de commande (BC) validé", "Le simple courriel de demande", "La réunion d'équipe", "L'archivage papier"], ans: 0, exp: "Le bon de commande (BC) validé réserve le crédit et réduit le Budget disponible réel avant même la réception de la facture (IR)." },
+        { q: "Si le budget annuel n'est pas encore voté au 1er janvier, que peut dépenser un service selon la LGAF ?", opts: ["100 % du budget souhaité", "Au max 1/12e par mois du budget précédent (dépenses indispensables)", "Rien du tout (fermeture)", "Le double en janvier"], ans: 1, exp: "C'est le régime des douzièmes provisoires : continuité du service public uniquement, pas de nouvelles dépenses non obligatoires." },
+        { q: "Quel réflexe LIPAD prime face au compte informatique d'un collaborateur venant de quitter le SEASP ?", opts: ["Le garder 6 mois par précaution", "Le prêter au remplaçant", "Le désactiver immédiatement (moindre privilège)", "Attendre l'audit annuel"], ans: 2, exp: "Le principe du moindre privilège impose la révocation immédiate des accès dès le départ et une revue périodique des droits." },
+        { q: "Quelle est la principale différence entre le SAI et la Cour des comptes de Genève ?", opts: ["Le SAI est externe, la Cour est interne", "Le SAI est le contrôle interne de l'État ; la Cour des comptes est indépendante/externe", "Aucune différence", "La Cour ne contrôle que les crèches"], ans: 1, exp: "Le Service d'audit interne (SAI) dépend de l'exécutif cantonal ; la Cour des comptes est un organe constitutionnel indépendant." },
+        { q: "Pour budgétiser correctement 1 ETP Classe 20 à l'État de Genève (LTrait + CPEG/charges), quel ordre de grandeur employer ?", opts: ["Salaire brut × 1,00", "Salaire brut (13e inclus) × 1,22 à 1,25", "Salaire net seulement", "Salaire brut ÷ 2"], ans: 1, exp: "Les charges sociales employeur (AVS/AI/APG/AC/LAA/AF/CPEG) majorent le brut complet d'environ 22 à 25 % dans le Groupe 30." },
+        { q: "Dans un projet IT OCSIN/DOSI, comment imputer en MCH2 des licences SaaS annuelles et de la formation initiale ?", opts: ["En investissement (Classe 5)", "En fonctionnement (Classe 3)", "En recettes (Classe 4)", "Hors comptabilité"], ans: 1, exp: "Seuls les actifs durables dont l'État est propriétaire (développement/intégration) vont en Classe 5 ; SaaS et formation restent en Classe 3." }
       ]
     }
   };

@@ -335,6 +335,18 @@
       ...(c25.publicRhAndInterview?.interviewQuestions || []).map((q, i) => ({
         id: `aud-2541-q-${i}`, cat: "Entretien Jury 2541", title: q.q,
         text: `Question jury DIP DGOCEJ : ${q.q}. Stratégie : ${q.strat}`
+      })),
+      ...(c25.day1Kit?.roadmap306090 || []).map((st, i) => ({
+        id: `aud-2541-d1-${i}`, cat: "Kit Day 1 · 30/60/90j", title: `${st.phase} : ${st.title}`,
+        text: `Plan Day 1, ${st.phase}, ${st.title}. ${st.goals.join(" ")} Livrable attendu : ${st.deliverable}`
+      })),
+      ...(c25.day1Kit?.sapPlaybook?.concepts || []).map((c, i) => ({
+        id: `aud-2541-sap-${i}`, cat: "Kit Day 1 · SAP État", title: `${c.code} — ${c.name}`,
+        text: `SAP secteur public, ${c.code}, ${c.name}. ${c.role}`
+      })),
+      ...(c25.day1Kit?.crisisScenarios || []).map((cr, i) => ({
+        id: `aud-2541-cr-${i}`, cat: "Kit Day 1 · Crises", title: `${cr.service} — ${cr.title}`,
+        text: `Scénario de crise Day 1, ${cr.service} : ${cr.title}. ${cr.situation} Réflexes : ${cr.reflexes.join(" ")} Erreur à éviter : ${cr.fatalMistake}`
       }))
     ];
 

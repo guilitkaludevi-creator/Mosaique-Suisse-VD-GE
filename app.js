@@ -133,6 +133,7 @@
     qualTab: "referentiels", cirsLevel: 3, docCat: "Tout", docQuery: "", swQuery: "",
     rhTab: "co",
     c2541Tab: "diagnostic",
+    crisisOpen: new Set(),
     exoCat: "Tout", exoOpenSolutions: new Set(), exoInputs: {}, exoResults: {},
     exoDone: readJSON(STORE.exoDone, {}),
     exoNotes: readJSON(STORE.exoNotes, {}),
@@ -327,7 +328,7 @@
             <button type="button" class="quick-tile" data-nav="audio"><div class="quick-tile-content"><span class="icon-bubble lavender">${icon("headphones")}</span><span><strong>Audio &amp; Mode Sommeil</strong><small>Écoutez toute l'app (voix douce, pluie/lac Léman, minuteur &amp; écran nuit).</small></span></div></button>
             <button type="button" class="quick-tile" data-nav="acteurs"><div class="quick-tile-content"><span class="icon-bubble sky">${icon("network")}</span><span><strong>Acteurs &amp; Employeurs cibles</strong><small>DGS/DGCS/DCS, FEGEMS, AVDEMS, AVOP, INSOS GE, fondations &amp; recruteurs.</small></span></div></button>
             <button type="button" class="quick-tile" data-nav="annuaire"><div class="quick-tile-content"><span class="icon-bubble mint">${icon("building")}</span><span><strong>Annuaire VD &amp; GE (${DIRECTORY_ESTABLISHMENTS.length} établ.)</strong><small>CHUV, HUG, EMS, Echaud, Clair Bois, IMAD, AVASAD — filtres, suivi &amp; export CSV.</small></span></div></button>
-            <button type="button" class="quick-tile" data-nav="cours-finance"><div class="quick-tile-content"><span class="icon-bubble coral">${icon("chart")}</span><span><strong>Cours Poste 2541 · Finances GE</strong><small>Diagnostic M2/MAS, MCH2, LGAF, budget, SCI/COSO, AIMP, OCEJ &amp; QCM.</small></span></div></button>
+            <button type="button" class="quick-tile" data-nav="cours-finance"><div class="quick-tile-content"><span class="icon-bubble coral">${icon("chart")}</span><span><strong>Cours Poste 2541 · Finances GE</strong><small>Compatibilité 82 %, MCH2, Kit Day 1, 16 exos &amp; QCM (18).</small></span></div></button>
           </div>
         </div>
         <aside class="profile-card glass-panel">
@@ -568,18 +569,52 @@
   function renderCoursFinance() {
     const C = COURS_2541;
     const O = C.offerSummary;
+    const quizCount = (C.publicRhAndInterview?.quiz || []).length;
+    const exoCount = (EXERCICES_2541 || []).length;
     const tabs = [
-      ["diagnostic", "Offre & Audit M2/MAS"],
+      ["diagnostic", "Offre & Compatibilité"],
+      ["day1", "Kit Day 1 (J+1 → J+90)"],
       ["mch2", "MCH2 & LGAF (Finances GE)"],
       ["budget", "Contrôle budgétaire & Simulateur"],
       ["sci", "SCI/COSO, Processus & AIMP"],
       ["ocej", "OCEJ (4 services) & OCSIN/DOSI"],
-      ["rh-quiz", "LPAC, Entretien & QCM (12)"],
-      ["exercices", "12 Exercices corrigés"]
+      ["rh-quiz", `LPAC, Entretien & QCM (${quizCount})`],
+      ["exercices", `${exoCount} Exercices corrigés`]
     ];
 
     let body = "";
     if (state.c2541Tab === "diagnostic") {
+      const comp = C.compatibility;
+      const compHtml = comp ? `<div class="compat-card glass-panel">
+        <div class="compat-head">
+          <div class="compat-score-ring" style="--score:${Number(comp.overallScore) || 0}" aria-label="Score de compatibilité global : ${Number(comp.overallScore) || 0} pour cent">
+            <div><strong>${Number(comp.overallScore) || 0}%</strong><span>Compatibilité</span></div>
+          </div>
+          <div class="compat-summary">
+            <span class="canton-pill is-vd">PROGRESSION : ${Number(comp.previousScore) || 65}% → ${Number(comp.overallScore) || 82}%</span>
+            <h3 style="margin:8px 0 6px;font-size:18px">Diagnostic actualisé — Prêt pour l'entretien &amp; le Day 1</h3>
+            <p style="margin:0;font-size:13px;line-height:1.55;color:var(--text-soft)">${rich(comp.summary)}</p>
+          </div>
+        </div>
+        <div class="compat-bars">
+          ${(comp.pillars || []).map(p => {
+            const tone = p.score >= 85 ? "is-high" : p.score >= 70 ? "is-mid" : "is-low";
+            return `<div class="compat-pillar">
+              <div class="compat-pillar-top">
+                <strong>${esc(p.label)}</strong>
+                <span class="compat-pillar-val ${tone}">${p.score}% · ${esc(p.status)}</span>
+              </div>
+              <div class="compat-bar-track"><span class="compat-bar-fill ${tone}" style="width:${Math.max(0, Math.min(100, p.score))}%"></span></div>
+              <p class="compat-pillar-proof">${rich(p.proof)}</p>
+              <div class="compat-pillar-foot">
+                <small>${rich(p.nextStep)}</small>
+                <button type="button" class="roadmap-task-link" style="margin-left:0;padding:2px 0" data-action="set-c2541-tab" data-tab="${esc(p.targetTab)}">Travailler →</button>
+              </div>
+            </div>`;
+          }).join("")}
+        </div>
+      </div>` : "";
+
       body = `<div class="glass-panel" style="padding:20px;margin-bottom:18px;border-left:4px solid var(--ch-red)">
         <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:flex-start">
           <div>
@@ -600,10 +635,12 @@
         </div>
       </div>
 
+      ${compHtml}
+
       <div class="audit-grid">
         <div class="audit-col is-acquired">
-          <span class="canton-pill is-vd">AUDIT DE VOS 3 DOSSIERS · ACQUIS PROUVÉS (${C.folderAudit.acquired.length})</span>
-          <h3 style="margin:8px 0 12px">Compétences déjà acquises (M2 MES &amp; médico-social)</h3>
+          <span class="canton-pill is-vd">AUDIT DE VOS DOSSIERS &amp; CONTRATS · ACQUIS PROUVÉS (${C.folderAudit.acquired.length})</span>
+          <h3 style="margin:8px 0 12px">Compétences déjà acquises (M2 MES, MAS &amp; parcours)</h3>
           ${C.folderAudit.acquired.map(a => `<div class="audit-item">
             <strong>${esc(a.domain)}</strong>
             <span class="audit-source">Sources : ${esc(a.source)}</span>
@@ -612,18 +649,90 @@
           </div>`).join("")}
         </div>
         <div class="audit-col is-gaps">
-          <span class="canton-pill is-ch">LACUNES À COMBLER (${C.folderAudit.gaps.length})</span>
-          <h3 style="margin:8px 0 12px">Ce qu'il vous manque pour décrocher ce poste</h3>
+          <span class="canton-pill is-ch">AXES À SÉCURISER (${C.folderAudit.gaps.length})</span>
+          <h3 style="margin:8px 0 12px">Points à consolider pour être opérationnel Day 1</h3>
           ${C.folderAudit.gaps.map(g => `<div class="audit-item">
-            <span class="gap-badge ${g.urgency === "Critique" ? "is-critical" : "is-high"}">${esc(g.urgency)}</span>
+            <span class="gap-badge ${g.urgency === "Critique" || g.urgency === "Priorité Day 1" ? "is-critical" : "is-high"}">${esc(g.urgency)}</span>
             <strong>${esc(g.topic)}</strong>
             <p>${rich(g.why)}</p>
-            <button type="button" class="roadmap-task-link" style="margin-left:0;margin-top:6px;padding:3px 0" data-action="set-c2541-tab" data-tab="${esc(g.targetTab)}">Ouvrir le cours correspondant →</button>
+            <button type="button" class="roadmap-task-link" style="margin-left:0;margin-top:6px;padding:3px 0" data-action="set-c2541-tab" data-tab="${esc(g.targetTab)}">Ouvrir le module correspondant →</button>
           </div>`).join("")}
         </div>
       </div>
 
       <div class="notice" style="margin-top:16px">${icon("target", 18)}<div><strong>Stratégie de candidature avant le ${esc(O.deadline)} :</strong><ul class="bullet-list" style="margin-top:6px">${C.folderAudit.applicationStrategy.map(s => `<li>${rich(s)}</li>`).join("")}</ul></div></div>`;
+    } else if (state.c2541Tab === "day1") {
+      const K = C.day1Kit;
+      body = `<div class="notice">${icon("target", 18)}<span><strong>Kit Opérationnel Day 1 (J+1 → J+90) :</strong> tout ce qu'il faut pour arriver structuré, crédible et immédiatement utile face à la DGOCEJ et aux 4 services (<strong>SASLP, SASAJ, SPS, SEASP</strong>).</span></div>
+
+      <div class="section-block">
+        <h3>Plan d'intégration 30 / 60 / 90 jours</h3>
+        <div class="step-cards day1-steps">${K.roadmap306090.map((st, idx) => `<div class="step-card">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+            <span class="step-num">${idx + 1}</span>
+            <span class="tag gold">${esc(st.phase)}</span>
+          </div>
+          <h3 style="font-size:15px;margin:0 0 8px">${esc(st.title)}</h3>
+          <ul class="bullet-list" style="font-size:12.5px;margin-bottom:10px">${st.goals.map(g => `<li>${rich(g)}</li>`).join("")}</ul>
+          <div class="day1-deliverable"><strong>Livrable :</strong> ${esc(st.deliverable)}</div>
+        </div>`).join("")}</div>
+      </div>
+
+      <div class="section-block">
+        <h3>Calendrier annuel réel DGOCEJ (Finances · RH · SCI/SI)</h3>
+        <div class="swiss-table-wrap"><table class="swiss-table">
+          <thead><tr><th>Période</th><th>Finances &amp; Budget (MCH2)</th><th>RH &amp; Effectifs (LPAC/LTrait)</th><th>SCI, Rapports &amp; SI (OCSIN/DOSI)</th></tr></thead>
+          <tbody>${K.annualCalendar.map(row => `<tr><td><span class="tag sky">${esc(row.period)}</span></td><td>${rich(row.finances)}</td><td>${rich(row.rh)}</td><td>${rich(row.sciSi)}</td></tr>`).join("")}</tbody>
+        </table></div>
+      </div>
+
+      <div class="section-block">
+        <h3>Playbook SAP Secteur public État de Genève (FI / CO / FM-PSM / MM / HR)</h3>
+        <p style="font-size:13px;color:var(--text-soft);margin:0 0 12px">${rich(K.sapPlaybook.intro)}</p>
+        <div class="focus-row">${K.sapPlaybook.concepts.map(c => `<article class="focus-card glass-panel"><span class="tag violet">${esc(c.code)}</span><h3 style="margin-top:6px">${esc(c.name)}</h3><p>${rich(c.role)}</p></article>`).join("")}</div>
+        <div class="glass-panel" style="padding:18px 20px;margin-top:14px;border-left:4px solid var(--mint)">
+          <span class="eyebrow">5 RÉFLEXES EXCEL / POWER BI DAY 1</span>
+          <ul class="bullet-list" style="margin-top:8px">${K.sapPlaybook.excelReflexes.map(r => `<li>${rich(r)}</li>`).join("")}</ul>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3>5 modèles professionnels prêts à copier en 1 clic</h3>
+        <div class="accordion-list">${K.templates.map((t, i) => `<article class="accordion-item">
+          <button type="button" class="accordion-trigger" data-action="toggle-acc" aria-expanded="${i === 0 ? "true" : "false"}" aria-controls="tpl-${esc(t.id)}">
+            <span class="question-index">T${i + 1}</span>
+            <strong>${esc(t.title)}</strong>
+            ${icon("chevron-down", 16)}
+          </button>
+          <div class="accordion-panel" id="tpl-${esc(t.id)}" ${i === 0 ? "" : "hidden"}>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+              <span style="font-size:12.5px;color:var(--muted)">${esc(t.context)}</span>
+              <button type="button" class="button primary" data-action="copy-day1-tpl" data-id="${esc(t.id)}">${icon("clipboard", 14)}Copier le modèle</button>
+            </div>
+            <pre class="day1-tpl-pre">${esc(t.content)}</pre>
+          </div>
+        </article>`).join("")}</div>
+      </div>
+
+      <div class="section-block">
+        <h3>6 scénarios de crise réelle Day 1 (cliquez pour tester vos réflexes)</h3>
+        <div class="crisis-grid">${K.crisisScenarios.map((cr, idx) => {
+          const isOpen = state.crisisOpen.has(cr.id);
+          return `<article class="crisis-card glass-panel">
+            <div class="exo-meta">
+              <span class="tag coral">CRISE 0${idx + 1}</span>
+              <span class="canton-pill is-ge">${esc(cr.service)}</span>
+            </div>
+            <h4 style="margin:0;font-size:15px">${esc(cr.title)}</h4>
+            <p style="margin:0;font-size:13px;line-height:1.5;color:var(--text-soft)">${esc(cr.situation)}</p>
+            <button type="button" class="button ${isOpen ? "subtle" : "primary"}" style="justify-self:start" data-action="toggle-crisis" data-id="${esc(cr.id)}">${isOpen ? "Masquer la réponse" : "Voir les réflexes Day 1"}</button>
+            ${isOpen ? `<div class="crisis-reveal">
+              <ul class="bullet-list" style="font-size:12.5px">${cr.reflexes.map(r => `<li>${rich(r)}</li>`).join("")}</ul>
+              <div class="exo-pitfall"><strong>Erreur fatale à éviter :</strong> ${esc(cr.fatalMistake)}</div>
+            </div>` : ""}
+          </article>`;
+        }).join("")}</div>
+      </div>`;
     } else if (state.c2541Tab === "mch2") {
       const M = C.mch2Finance;
       body = `<div class="notice">${icon("info", 18)}<span>${rich(M.intro)}</span></div>
@@ -813,7 +922,7 @@
       const score = R.quiz.filter((q, i) => state.quizAnswers[i] === q.ans).length;
       body = `<div class="focus-row">${R.publicLaw.map(l => `<article class="focus-card glass-panel"><span class="tag coral">${esc(l.law)}</span><h3 style="margin-top:6px">${esc(l.title)}</h3><p>${rich(l.detail)}</p></article>`).join("")}</div>
       <div class="section-block">
-        <h3>10 questions d'entretien ciblées Jury DIP / DGOCEJ (Poste 2541)</h3>
+        <h3>${R.interviewQuestions.length} questions d'entretien ciblées Jury DIP / DGOCEJ (Poste 2541)</h3>
         <div class="accordion-list">${R.interviewQuestions.map((q, i) => `<article class="accordion-item">
           <button type="button" class="accordion-trigger" data-action="toggle-acc" aria-expanded="false" aria-controls="q2541-${i}"><span class="question-index">${String(i + 1).padStart(2, "0")}</span><strong>${esc(q.q)}</strong>${icon("chevron-down", 16)}</button>
           <div class="accordion-panel" id="q2541-${i}" hidden>${rich(q.strat)}</div>
@@ -821,7 +930,7 @@
       </div>
       <div class="section-block">
         <div class="section-title-row">
-          <div><h2>QCM de validation (12 questions)</h2><p>Score actuel : <strong>${score} / ${R.quiz.length}</strong> (${answeredCount} répondue${answeredCount > 1 ? "s" : ""})</p></div>
+          <div><h2>QCM de validation (${R.quiz.length} questions)</h2><p>Score actuel : <strong>${score} / ${R.quiz.length}</strong> (${answeredCount} répondue${answeredCount > 1 ? "s" : ""})</p></div>
           <button type="button" class="button subtle" data-action="reset-quiz-2541">${icon("reset", 14)}Réinitialiser QCM</button>
         </div>
         ${R.quiz.map((q, qi) => {
@@ -1810,6 +1919,9 @@
     DIRECTORY_ESTABLISHMENTS.forEach(d => { if (`${d.name} ${d.city} ${d.domain} ${d.cct} ${d.summary}`.toLowerCase().includes(q)) push("Annuaire", d.name, `${d.canton} · ${d.city} · ${d.domain}`, "annuaire", "open-dir", d.id); });
     (COURS_2541?.mch2Finance?.bridge || []).forEach(b => { if (`${b.fr} ${b.ch} ${b.detail}`.toLowerCase().includes(q)) push("Cours 2541 · MCH2", `${b.ch}`, b.fr, "cours-finance", null, "mch2"); });
     (COURS_2541?.ocejAndSi?.core4 || []).forEach(s => { if (`${s.code} ${s.name} ${s.mission}`.toLowerCase().includes(q)) push("OCEJ · Poste 2541", `${s.code} — ${s.name}`, s.mission.slice(0, 70), "cours-finance", null, "ocej"); });
+    (COURS_2541?.day1Kit?.sapPlaybook?.concepts || []).forEach(c => { if (`${c.code} ${c.name} ${c.role}`.toLowerCase().includes(q)) push("Kit Day 1 · SAP", `${c.code} — ${c.name}`, c.role.slice(0, 70), "cours-finance", null, "day1"); });
+    (COURS_2541?.day1Kit?.templates || []).forEach(t => { if (`${t.title} ${t.context} ${t.content}`.toLowerCase().includes(q)) push("Modèle Day 1", t.title, t.context, "cours-finance", null, "day1"); });
+    (COURS_2541?.day1Kit?.crisisScenarios || []).forEach(cr => { if (`${cr.service} ${cr.title} ${cr.situation}`.toLowerCase().includes(q)) push("Crise Day 1", cr.title, cr.service, "cours-finance", null, "day1"); });
     SUPPORT_JOBS.forEach(s => { if (`${s.name} ${s.diploma} ${s.missions.join(" ")}`.toLowerCase().includes(q)) push("Métier support", s.name, s.family, "metiers-support", "open-support", s.id); });
     JOBS.forEach(j => { if (`${j.name} ${j.salary} ${j.delegations.join(" ")}`.toLowerCase().includes(q)) push("Poste cadre", j.name, j.canton, "metiers", "open-job", j.id); });
     MEETINGS.forEach(m => { if (`${m.name} ${m.full} ${m.purpose}`.toLowerCase().includes(q)) push("Réunion", m.name, `${m.formality} · ${m.kind}`, "reunions", "open-meeting", m.id); });
@@ -1914,7 +2026,7 @@
       if (nav === "restauration" && (id === "iddsi" || id === "temperatures")) state.restTab = id;
       if (nav === "reunions" && id === "decodeur") state.meetTab = "decodeur";
       if (nav === "qualite" && (id === "logiciels" || id === "documents")) state.qualTab = id;
-      if (nav === "cours-finance" && ["mch2", "ocej", "budget", "sci", "rh-quiz", "diagnostic", "exercices"].includes(id)) state.c2541Tab = id;
+      if (nav === "cours-finance" && ["mch2", "ocej", "budget", "sci", "rh-quiz", "diagnostic", "exercices", "day1"].includes(id)) state.c2541Tab = id;
       if (nav === "glossaire") { state.glTab = "glossaire"; state.glQuery = id || ""; state.glLetter = "Tout"; state.glPage = 1; }
       renderPage(nav);
       if (act === "open-est") openEstablishment(id);
@@ -2003,6 +2115,29 @@
     else if (action === "set-cirs") { state.cirsLevel = Number(actEl.dataset.level); renderPage("qualite", { pushHash: false }); }
     else if (action === "set-rh-tab") { state.rhTab = actEl.dataset.tab; renderPage("rh", { pushHash: false }); }
     else if (action === "set-c2541-tab") { state.c2541Tab = actEl.dataset.tab; renderPage("cours-finance", { pushHash: false }); }
+    else if (action === "toggle-crisis") {
+      const id = actEl.dataset.id;
+      if (state.crisisOpen.has(id)) state.crisisOpen.delete(id); else state.crisisOpen.add(id);
+      renderPage("cours-finance", { pushHash: false });
+    }
+    else if (action === "copy-day1-tpl") {
+      const tpl = (COURS_2541?.day1Kit?.templates || []).find(t => t.id === actEl.dataset.id);
+      if (!tpl) return;
+      const done = () => showToast("Modèle copié dans le presse-papiers !");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(tpl.content).then(done).catch(() => {
+          const ta = document.createElement("textarea");
+          ta.value = tpl.content; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); } catch { showToast("Sélectionnez le texte manuellement."); }
+          ta.remove();
+        });
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = tpl.content; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch { showToast("Sélectionnez le texte manuellement."); }
+        ta.remove();
+      }
+    }
     else if (action === "answer-quiz-2541") {
       state.quizAnswers[Number(actEl.dataset.qi)] = Number(actEl.dataset.oi);
       renderPage("cours-finance", { pushHash: false });
