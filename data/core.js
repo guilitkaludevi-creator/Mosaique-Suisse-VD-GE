@@ -59,13 +59,15 @@
     geLpac: { label: "SIL Genève · Personnel administration cantonale (LPAC B 5 05)", url: "https://silgeneve.ch/legis/program/books/rsg/htm/rsg_b5_05.htm" },
     geOcej: { label: "Genève · Office cantonal de l'enfance et de la jeunesse (OCEJ)", url: "https://www.ge.ch/organisation/office-cantonal-enfance-jeunesse-ocej" },
     geOcsin: { label: "Genève · Office cantonal systèmes d'information (OCSIN)", url: "https://www.ge.ch/organisation/office-cantonal-systemes-information-du-numerique-ocsin" },
-    geAimp: { label: "Simap.ch · Plateforme suisse des marchés publics (AIMP)", url: "https://www.simap.ch/" }
+    geAimp: { label: "Simap.ch · Plateforme suisse des marchés publics (AIMP)", url: "https://www.simap.ch/" },
+    fegemsMandement: { label: "FEGEMS · Offre 59220 (Les EMS du Mandement Sàrl)", url: "https://www.fegems.ch/emplois/adjoint-e-de-direction/" }
   };
 
   const NAV = [
     { id: "accueil", label: "Accueil", icon: "home", group: "Cap Suisse · 9 Mois" },
     { id: "parcours", label: "Feuille de route 9 mois", icon: "target", group: "Cap Suisse · 9 Mois" },
     { id: "cours-finance", label: "Cours Finances & Poste 2541", icon: "chart", group: "Cap Suisse · 9 Mois" },
+    { id: "poste-ems-mandement", label: "Poste FEGEMS · EMS Mandement", icon: "building", group: "Cap Suisse · 9 Mois" },
     { id: "flashcards", label: "Flashcards 3D", icon: "layers", group: "Cap Suisse · 9 Mois" },
     { id: "audio", label: "Audio & Mode Sommeil", icon: "headphones", group: "Cap Suisse · 9 Mois" },
     { id: "favoris", label: "Mes favoris", icon: "star", group: "Cap Suisse · 9 Mois" },

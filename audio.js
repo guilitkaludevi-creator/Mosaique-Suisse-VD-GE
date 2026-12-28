@@ -350,13 +350,46 @@
       }))
     ];
 
+    const emsM = D.COURS_EMS_MANDEMENT || {};
+    const posteEmsMandement = [
+      ...(emsM.smqCourse?.bridge || []).map((b, i) => ({
+        id: `aud-ems-br-${i}`, cat: "EMS Mandement · SMQ", title: `${b.fr} vers ${b.ch}`,
+        text: `En France, ${b.fr}. En EMS genevois, ${b.ch}. ${b.detail}`
+      })),
+      ...(emsM.smqCourse?.auditSteps || []).map(st => ({
+        id: `aud-ems-aud-${st.num}`, cat: "Audit ISO 19011", title: `Étape ${st.num} : ${st.title}`,
+        text: `Audit interne EMS, étape ${st.num}, ${st.title}. ${st.detail}`
+      })),
+      ...(emsM.accueilCctCourse?.threeTiers || []).map((t, i) => ({
+        id: `aud-ems-t-${i}`, cat: "Financement 3 étages", title: t.tier,
+        text: `${t.tier}. Payeur : ${t.who}. ${t.detail}`
+      })),
+      ...(emsM.accueilCctCourse?.cctRules || []).map((r, i) => ({
+        id: `aud-ems-cct-${i}`, cat: "CCT FEGEMS / CO", title: r.rule,
+        text: `${r.rule}. ${r.detail}`
+      })),
+      ...(emsM.day1Ems?.roadmap306090 || []).map((st, i) => ({
+        id: `aud-ems-d1-${i}`, cat: "Kit Day 1 · 3 Sites", title: `${st.phase} : ${st.title}`,
+        text: `Plan Day 1 EMS du Mandement, ${st.phase}, ${st.title}. ${st.goals.join(" ")} Livrable : ${st.deliverable}`
+      })),
+      ...(emsM.day1Ems?.crisisScenarios || []).map((cr, i) => ({
+        id: `aud-ems-cr-${i}`, cat: "Crises terrain EMS", title: `${cr.site} — ${cr.title}`,
+        text: `Crise EMS, ${cr.site} : ${cr.title}. ${cr.situation} Réflexes : ${cr.reflexes.join(" ")} Erreur à éviter : ${cr.fatalMistake}`
+      })),
+      ...(emsM.interviewAndQuiz?.questions || []).map((q, i) => ({
+        id: `aud-ems-q-${i}`, cat: "Entretien DG EMS", title: q.q,
+        text: `Question entretien Les EMS du Mandement : ${q.q}. Stratégie : ${q.strat}`
+      }))
+    ];
+
     const all = [
-      ...poste2541, ...bridge, ...restauration, ...reunions, ...financement, ...metiers,
+      ...posteEmsMandement, ...poste2541, ...bridge, ...restauration, ...reunions, ...financement, ...metiers,
       ...rh, ...qualite, ...etablissements, ...glossaire, ...annuaire
     ];
 
     return [
       { id: "all", label: "Mix complet de l'application", desc: "Toutes les notions enchaînées pour une immersion totale", accent: "#2dd4bf", tracks: all },
+      { id: "poste-ems-mandement", label: "Poste FEGEMS · EMS Mandement", desc: "SMQ, audits internes, 3 étages, CCT, Kit Day 1 & entretien DG", accent: "#a78bfa", tracks: posteEmsMandement },
       { id: "poste-2541", label: "Cours Poste 2541 · Finances GE", desc: "MCH2, LGAF, contrôle budgétaire, SCI, AIMP, OCEJ & LPAC", accent: "#ef4444", tracks: poste2541 },
       { id: "bridge", label: "Pont France → Suisse (24)", desc: "Les 24 réflexes immédiats à ancrer", accent: "#f97316", tracks: bridge },
       { id: "restauration", label: "Restauration, HACCP & IDDSI", desc: "LDAl, SCAV/OFCO, températures & textures 0–7", accent: "#fb7185", tracks: restauration },

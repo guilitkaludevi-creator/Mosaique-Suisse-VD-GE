@@ -11,7 +11,7 @@
     RESTAURATION_DATA, JOBS, SUPPORT_JOBS, SUPPORT_MATRIX,
     MEETINGS, FORMEL_INFORMEL,
     QUALITY_TOOLS, ADVERSE_EVENTS, REX_GUIDE, INSPECTION_GUIDE, DOCUMENTS, SOFTWARES, RH_DATA,
-    GLOSSARY_TERMS, DIRECTORY_DOMAINS, DIRECTORY_ESTABLISHMENTS, COURS_2541, EXERCICES_2541
+    GLOSSARY_TERMS, DIRECTORY_DOMAINS, DIRECTORY_ESTABLISHMENTS, COURS_2541, EXERCICES_2541, COURS_EMS_MANDEMENT
   } = window.SUISSE_DATA;
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -31,7 +31,9 @@
     docChecks: "mosaique-ch-doc-checks",
     dirStatus: "mosaique-ch-dir-status",
     exoDone: "mosaique-ch-exo-done",
-    exoNotes: "mosaique-ch-exo-notes"
+    exoNotes: "mosaique-ch-exo-notes",
+    emsExoDone: "mosaique-ch-ems-exo-done",
+    emsExoNotes: "mosaique-ch-ems-exo-notes"
   };
   const TARGET_DATE = new Date("2027-09-20T09:00:00+02:00");
 
@@ -139,6 +141,12 @@
     exoNotes: readJSON(STORE.exoNotes, {}),
     budVoted: 1250000, budSpent: 720000, budCommitted: 260000, budMonth: 8,
     quizAnswers: {},
+    emsTab: "diagnostic",
+    emsCrisisOpen: new Set(),
+    emsQuizAnswers: {},
+    emsExoCat: "Tout", emsExoOpenSolutions: new Set(), emsExoInputs: {}, emsExoResults: {},
+    emsExoDone: readJSON(STORE.emsExoDone, {}),
+    emsExoNotes: readJSON(STORE.emsExoNotes, {}),
     // Calculators
     simBrut: 110000, simCanton: "GE", simIns: "LAMal", simFx: 1.07,
     foodBeds: 80, foodCost: 11.5, foodStaffMeals: 20, foodTexturePct: 30,
@@ -329,6 +337,7 @@
             <button type="button" class="quick-tile" data-nav="acteurs"><div class="quick-tile-content"><span class="icon-bubble sky">${icon("network")}</span><span><strong>Acteurs &amp; Employeurs cibles</strong><small>DGS/DGCS/DCS, FEGEMS, AVDEMS, AVOP, INSOS GE, fondations &amp; recruteurs.</small></span></div></button>
             <button type="button" class="quick-tile" data-nav="annuaire"><div class="quick-tile-content"><span class="icon-bubble mint">${icon("building")}</span><span><strong>Annuaire VD &amp; GE (${DIRECTORY_ESTABLISHMENTS.length} établ.)</strong><small>CHUV, HUG, EMS, Echaud, Clair Bois, IMAD, AVASAD — filtres, suivi &amp; export CSV.</small></span></div></button>
             <button type="button" class="quick-tile" data-nav="cours-finance"><div class="quick-tile-content"><span class="icon-bubble coral">${icon("chart")}</span><span><strong>Cours Poste 2541 · Finances GE</strong><small>Compatibilité 82 %, MCH2, Kit Day 1, 16 exos &amp; QCM (18).</small></span></div></button>
+            <button type="button" class="quick-tile" data-nav="poste-ems-mandement"><div class="quick-tile-content"><span class="icon-bubble violet">${icon("building")}</span><span><strong>Poste FEGEMS · EMS Mandement</strong><small>Compatibilité 88 %, SMQ/Audits, 3 étages, 8 exos &amp; QCM (12).</small></span></div></button>
           </div>
         </div>
         <aside class="profile-card glass-panel">
@@ -956,6 +965,306 @@
         ${tabs.map(([id, lbl]) => `<button type="button" class="ch-tab${state.c2541Tab === id ? " is-active" : ""}" data-action="set-c2541-tab" data-tab="${id}">${esc(lbl)}</button>`).join("")}
       </div>
       <div id="c2541-body">${body}</div>
+    </section>`;
+  }
+
+  function renderPosteEmsMandement() {
+    const E = COURS_EMS_MANDEMENT;
+    if (!E) return `<section class="page"><p>Module EMS Mandement indisponible.</p></section>`;
+    const O = E.offerSummary;
+    const allEx = E.exercises || [];
+    const quizList = E.interviewAndQuiz?.quiz || [];
+    const tabs = [
+      ["diagnostic", "Offre & Compatibilité"],
+      ["smq", "SMQ, Audits & Qualité EMS"],
+      ["accueil-cct", "Accueil, CCT FEGEMS & 3 Étages"],
+      ["day1-ems", "Kit Day 1 · 3 Sites & Modèles"],
+      ["exercices-ems", `${allEx.length} Exercices ciblés`],
+      ["entretien-ems", `Entretien DG & QCM (${quizList.length})`]
+    ];
+
+    let body = "";
+    if (state.emsTab === "diagnostic") {
+      const comp = E.compatibility;
+      body = `<div class="glass-panel" style="padding:20px;margin-bottom:18px;border-left:4px solid var(--ch-red)">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:flex-start">
+          <div>
+            <span class="tag coral">OFFRE FEGEMS N°${esc(O.ref)} · DÉLAI ${esc(O.deadline)}</span>
+            <h2 style="margin:6px 0 4px;font-size:19px">${esc(O.title)}</h2>
+            <p style="margin:0;font-size:13px;color:var(--text-soft)">${esc(O.employer)} · ${esc(O.sites)}</p>
+          </div>
+          <a class="button primary" href="${esc(O.url)}" target="_blank" rel="noopener noreferrer">${icon("external", 14)}Voir l'offre FEGEMS</a>
+        </div>
+        <div class="calc-result-grid" style="margin-top:14px">
+          <div class="calc-result-box"><span>Contrat &amp; Taux</span><strong>${esc(O.contract)} · ${esc(O.rate)}</strong><small>${esc(O.contact)} (${esc(O.email)})</small></div>
+          <div class="calc-result-box"><span>Délai de candidature</span><strong>${esc(O.deadline)}</strong><small>4 fichiers PDF séparés par e-mail</small></div>
+          <div class="calc-result-box"><span>Date d'entrée</span><strong>À convenir</strong><small>${esc(O.startDate)}</small></div>
+        </div>
+        <div class="detail-grid" style="margin-top:14px">
+          <div class="detail-cell"><h3>5 missions principales</h3><ul class="bullet-list">${O.missions.map(m => `<li>${rich(m)}</li>`).join("")}</ul></div>
+          <div class="detail-cell"><h3>Profil recherché</h3><ul class="bullet-list">${O.profile.map(p => `<li>${rich(p)}</li>`).join("")}</ul></div>
+        </div>
+        <div class="notice" style="margin-top:12px">${icon("file", 16)}<span>${rich(O.deliveryRule)}</span></div>
+      </div>
+
+      <div class="compat-card glass-panel">
+        <div class="compat-head">
+          <div class="compat-score-ring" style="--score:${Number(comp.overallScore) || 0}" aria-label="Score de compatibilité global : ${Number(comp.overallScore) || 0} pour cent">
+            <div><strong>${Number(comp.overallScore) || 0}%</strong><span>Compatibilité</span></div>
+          </div>
+          <div class="compat-summary">
+            <span class="canton-pill is-vd">PROGRESSION : ${Number(comp.previousScore) || 76}% → ${Number(comp.overallScore) || 88}%</span>
+            <h3 style="margin:8px 0 6px;font-size:18px">Diagnostic ciblé — Les EMS du Mandement Sàrl</h3>
+            <p style="margin:0;font-size:13px;line-height:1.55;color:var(--text-soft)">${rich(comp.summary)}</p>
+          </div>
+        </div>
+        <div class="compat-bars">
+          ${(comp.pillars || []).map(p => {
+            const tone = p.score >= 85 ? "is-high" : p.score >= 70 ? "is-mid" : "is-low";
+            return `<div class="compat-pillar">
+              <div class="compat-pillar-top">
+                <strong>${esc(p.label)}</strong>
+                <span class="compat-pillar-val ${tone}">${p.score}% · ${esc(p.status)}</span>
+              </div>
+              <div class="compat-bar-track"><span class="compat-bar-fill ${tone}" style="width:${Math.max(0, Math.min(100, p.score))}%"></span></div>
+              <p class="compat-pillar-proof">${rich(p.proof)}</p>
+              <div class="compat-pillar-foot">
+                <small>${rich(p.nextStep)}</small>
+                <button type="button" class="roadmap-task-link" style="margin-left:0;padding:2px 0" data-action="set-ems-tab" data-tab="${esc(p.targetTab)}">Travailler →</button>
+              </div>
+            </div>`;
+          }).join("")}
+        </div>
+      </div>
+
+      <div class="audit-grid">
+        <div class="audit-col is-acquired">
+          <span class="canton-pill is-vd">ACQUIS PROUVÉS (${E.audit.acquired.length})</span>
+          <h3 style="margin:8px 0 12px">Vos points forts directement transférables</h3>
+          ${E.audit.acquired.map(a => `<div class="audit-item">
+            <strong>${esc(a.domain)}</strong>
+            <span class="audit-source">Sources : ${esc(a.source)}</span>
+            <p>${rich(a.proof)}</p>
+            <p style="color:var(--mint);margin-top:6px"><strong>Argument DG :</strong> ${rich(a.pitch)}</p>
+          </div>`).join("")}
+        </div>
+        <div class="audit-col is-gaps">
+          <span class="canton-pill is-ch">AXES À AMÉLIORER (${E.audit.gaps.length})</span>
+          <h3 style="margin:8px 0 12px">Priorités de montée en compétence</h3>
+          ${E.audit.gaps.map(g => `<div class="audit-item">
+            <span class="gap-badge ${g.urgency === "Critique" ? "is-critical" : "is-high"}">${esc(g.urgency)}</span>
+            <strong>${esc(g.topic)}</strong>
+            <p>${rich(g.why)}</p>
+            <button type="button" class="roadmap-task-link" style="margin-left:0;margin-top:6px;padding:3px 0" data-action="set-ems-tab" data-tab="${esc(g.targetTab)}">Ouvrir le cours / exercice →</button>
+          </div>`).join("")}
+        </div>
+      </div>
+
+      <div class="notice" style="margin-top:16px">${icon("target", 18)}<div><strong>Stratégie de candidature avant le ${esc(O.deadline)} :</strong><ul class="bullet-list" style="margin-top:6px">${E.audit.applicationStrategy.map(s => `<li>${rich(s)}</li>`).join("")}</ul></div></div>`;
+    } else if (state.emsTab === "smq") {
+      const S = E.smqCourse;
+      body = `<div class="section-block" style="margin-top:0">
+        <h3>Pont Qualité France (HAS / Ageval / ARS) → Suisse EMS GE (SQS / Qualivista / OCS)</h3>
+        <div class="swiss-table-wrap"><table class="swiss-table">
+          <thead><tr><th>🇫🇷 Vos acquis France</th><th>🇨🇭 EMS Genevois</th><th>Ce qui change concrètement</th></tr></thead>
+          <tbody>${S.bridge.map(b => `<tr><td>${esc(b.fr)}</td><td><strong>${esc(b.ch)}</strong></td><td>${rich(b.detail)}</td></tr>`).join("")}</tbody>
+        </table></div>
+      </div>
+      <div class="section-block">
+        <h3>Les 6 étapes d'un audit interne EMS (ISO 19011 / Qualivista)</h3>
+        <div class="step-cards">${S.auditSteps.map(st => `<div class="step-card"><span class="step-num">${st.num}</span><h3 style="font-size:15px;margin:6px 0">${esc(st.title)}</h3><p style="font-size:12.5px;color:var(--text-soft);margin:0">${rich(st.detail)}</p></div>`).join("")}</div>
+      </div>
+      <div class="section-block">
+        <h3>6 priorités contrôlées lors d'une inspection OCS / SCAV (Genève)</h3>
+        <div class="focus-row">${S.ocsChecks.map(c => `<article class="focus-card glass-panel"><span class="tag sky">OCS / SCAV</span><h3 style="margin-top:6px">${esc(c.title)}</h3><p>${rich(c.detail)}</p></article>`).join("")}</div>
+      </div>
+      <div class="section-block">
+        <h3>Spécificité multi-sites : AVS vs Villa Mandement (Psychiatrie)</h3>
+        <div class="compare-grid">${S.multiSiteSpecifics.map((m, i) => `<article class="split-compare ${i === 0 ? "is-ge" : "is-vd"}">
+          <span class="canton-pill ${i === 0 ? "is-ge" : "is-vd"}">${i === 0 ? "ÂGES AVS" : "PSYCHIATRIE ADULTE"}</span>
+          <h3>${esc(m.site)}</h3>
+          <p style="margin:0 0 8px"><strong>Public :</strong> ${esc(m.focus)}</p>
+          <ul class="bullet-list">${m.points.map(pt => `<li>${rich(pt)}</li>`).join("")}</ul>
+        </article>`).join("")}</div>
+      </div>`;
+    } else if (state.emsTab === "accueil-cct") {
+      const A = E.accueilCctCourse;
+      body = `<div class="section-block" style="margin-top:0">
+        <h3>Les 6 responsabilités de l'équipe d'accueil institutionnel (3 sites)</h3>
+        <div class="focus-row">${A.accueilMissions.map(m => `<article class="focus-card glass-panel"><span class="tag violet">ACCUEIL &amp; ADMIN</span><h3 style="margin-top:6px">${esc(m.title)}</h3><p>${rich(m.detail)}</p></article>`).join("")}</div>
+      </div>
+      <div class="section-block">
+        <h3>Les 3 étages du financement EMS genevois (LAMal / PLAISIR / SPC)</h3>
+        <div class="focus-row">${A.threeTiers.map(t => `<article class="focus-card glass-panel"><span class="tag gold">${esc(t.who)}</span><h3 style="margin-top:6px">${esc(t.tier)}</h3><p>${rich(t.detail)}</p></article>`).join("")}</div>
+      </div>
+      <div class="section-block">
+        <h3>6 règles clés CCT FEGEMS &amp; Code des obligations (CO)</h3>
+        <div class="focus-row">${A.cctRules.map(r => `<article class="focus-card glass-panel"><span class="tag coral">CO / CCT</span><h3 style="margin-top:6px">${esc(r.rule)}</h3><p>${rich(r.detail)}</p></article>`).join("")}</div>
+      </div>`;
+    } else if (state.emsTab === "day1-ems") {
+      const K = E.day1Ems;
+      body = `<div class="notice">${icon("target", 18)}<span><strong>Kit Day 1 — 3 Sites (La Plaine, Mandement, Villa Mandement) :</strong> plan 30/60/90 jours, 4 modèles prêts à copier et 4 scénarios de crise terrain.</span></div>
+      <div class="section-block">
+        <h3>Plan d'intégration 30 / 60 / 90 jours</h3>
+        <div class="step-cards day1-steps">${K.roadmap306090.map((st, idx) => `<div class="step-card">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+            <span class="step-num">${idx + 1}</span>
+            <span class="tag gold">${esc(st.phase)}</span>
+          </div>
+          <h3 style="font-size:15px;margin:0 0 8px">${esc(st.title)}</h3>
+          <ul class="bullet-list" style="margin-bottom:10px">${st.goals.map(g => `<li>${rich(g)}</li>`).join("")}</ul>
+          <div class="day1-deliverable"><strong>Livrable :</strong> ${esc(st.deliverable)}</div>
+        </div>`).join("")}</div>
+      </div>
+      <div class="section-block">
+        <h3>4 modèles professionnels prêts à copier en 1 clic</h3>
+        <div class="accordion-list">${K.templates.map((t, i) => `<article class="accordion-item">
+          <button type="button" class="accordion-trigger" data-action="toggle-acc" aria-expanded="${i === 0 ? "true" : "false"}" aria-controls="emstpl-${esc(t.id)}">
+            <span class="question-index">M${i + 1}</span>
+            <strong>${esc(t.title)}</strong>
+            ${icon("chevron-down", 16)}
+          </button>
+          <div class="accordion-panel" id="emstpl-${esc(t.id)}" ${i === 0 ? "" : "hidden"}>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+              <span style="font-size:12.5px;color:var(--muted)">${esc(t.context)}</span>
+              <button type="button" class="button primary" data-action="copy-ems-tpl" data-id="${esc(t.id)}">${icon("clipboard", 14)}Copier le modèle</button>
+            </div>
+            <pre class="day1-tpl-pre">${esc(t.content)}</pre>
+          </div>
+        </article>`).join("")}</div>
+      </div>
+      <div class="section-block">
+        <h3>4 scénarios de crise terrain EMS (testez vos réflexes)</h3>
+        <div class="crisis-grid">${K.crisisScenarios.map((cr, idx) => {
+          const isOpen = state.emsCrisisOpen.has(cr.id);
+          return `<article class="crisis-card glass-panel">
+            <div class="exo-meta">
+              <span class="tag coral">CRISE 0${idx + 1}</span>
+              <span class="canton-pill is-ge">${esc(cr.site)}</span>
+            </div>
+            <h4 style="margin:0;font-size:15px">${esc(cr.title)}</h4>
+            <p style="margin:0;font-size:13px;line-height:1.5;color:var(--text-soft)">${esc(cr.situation)}</p>
+            <button type="button" class="button ${isOpen ? "subtle" : "primary"}" style="justify-self:start" data-action="toggle-ems-crisis" data-id="${esc(cr.id)}">${isOpen ? "Masquer la réponse" : "Voir les réflexes Day 1"}</button>
+            ${isOpen ? `<div class="crisis-reveal">
+              <ul class="bullet-list">${cr.reflexes.map(r => `<li>${rich(r)}</li>`).join("")}</ul>
+              <div class="exo-pitfall"><strong>Erreur fatale à éviter :</strong> ${esc(cr.fatalMistake)}</div>
+            </div>` : ""}
+          </article>`;
+        }).join("")}</div>
+      </div>`;
+    } else if (state.emsTab === "exercices-ems") {
+      const cats = ["Tout", ...new Set(allEx.map(x => x.category))];
+      const doneCount = allEx.filter(x => state.emsExoDone[x.id]).length;
+      const donePct = allEx.length ? Math.round((doneCount / allEx.length) * 100) : 0;
+      const list = state.emsExoCat === "Tout" ? allEx : allEx.filter(x => x.category === state.emsExoCat);
+      body = `<div class="exo-progress">
+        <div>
+          <span class="eyebrow">ENTRAÎNEMENT CIBLÉ EMS · CHF &amp; QUALITÉ</span>
+          <h3 style="margin:4px 0 0">${doneCount} / ${allEx.length} exercices maîtrisés (${donePct} %)</h3>
+        </div>
+        <div class="exo-progress-bar"><div class="mastery-bar"><span style="width:${donePct}%"></span></div></div>
+        <button type="button" class="button subtle" data-action="reset-ems-exos">${icon("reset", 14)}Réinitialiser progression</button>
+      </div>
+      <div class="dir-domain-pills">
+        ${cats.map(c => {
+          const cnt = c === "Tout" ? allEx.length : allEx.filter(x => x.category === c).length;
+          return `<button type="button" class="pill${state.emsExoCat === c ? " is-selected" : ""}" data-action="set-ems-exo-cat" data-val="${esc(c)}">${esc(c === "Tout" ? `Tous (${cnt})` : `${c} (${cnt})`)}</button>`;
+        }).join("")}
+      </div>
+      ${list.map(ex => {
+        const isDone = Boolean(state.emsExoDone[ex.id]);
+        const isOpen = state.emsExoOpenSolutions.has(ex.id);
+        const res = state.emsExoResults[ex.id] || {};
+        return `<article class="exo-card${isDone ? " is-done" : ""}" id="card-${esc(ex.id)}">
+          <div class="exo-meta">
+            <span class="tag coral">EMS ${String(ex.num).padStart(2, "0")}</span>
+            <span class="tag sky">${esc(ex.category)}</span>
+            <span class="tag gold">${esc(ex.difficulty)} · ${esc(ex.duration)}</span>
+            <span class="canton-pill is-ge">${esc(ex.service)}</span>
+            ${isDone ? `<span class="canton-pill is-vd" style="margin-left:auto">✓ Maîtrisé</span>` : ""}
+          </div>
+          <h3>${esc(ex.title)}</h3>
+          <p class="exo-scenario">${rich(ex.scenario)}</p>
+          <div class="swiss-table-wrap"><table class="swiss-table" style="min-width:440px">
+            <thead><tr>${ex.tableHeaders.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+            <tbody>${ex.tableRows.map(row => `<tr>${row.map((cell, ci) => `<td>${ci === 0 ? `<strong>${esc(cell)}</strong>` : esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
+          </table></div>
+          <div>
+            <strong style="font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Questions à traiter</strong>
+            <ol class="exo-questions" style="margin-top:6px">${ex.questions.map(q => `<li>${rich(q)}</li>`).join("")}</ol>
+          </div>
+          <div class="exo-checks-grid">
+            ${ex.checks.map(ck => {
+              const key = `${ex.id}__${ck.id}`;
+              const val = state.emsExoInputs[key] ?? "";
+              const status = res[ck.id];
+              return `<div class="exo-check-box">
+                <label for="in-${esc(key)}">${esc(ck.label)}</label>
+                <div class="exo-input-row">
+                  <input type="text" inputmode="decimal" class="form-control" id="in-${esc(key)}" data-ems-exo-input="${esc(key)}" value="${esc(val)}" placeholder="Votre calcul…">
+                  <span class="exo-unit">${esc(ck.unit)}</span>
+                </div>
+                ${status === "ok" ? `<span class="exo-feedback is-ok">✓ Exact !</span>`
+                  : status === "err" ? `<span class="exo-feedback is-err">✗ À revérifier (écart détecté)</span>` : ""}
+              </div>`;
+            }).join("")}
+          </div>
+          <div>
+            <label for="note-${esc(ex.id)}" style="display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px">Mon brouillon / Ma note (sauvegardé localement)</label>
+            <textarea id="note-${esc(ex.id)}" class="form-control exo-notes" data-ems-exo-note="${esc(ex.id)}" placeholder="Notez vos étapes de calcul et votre décision…">${esc(state.emsExoNotes[ex.id] || "")}</textarea>
+          </div>
+          <div class="exo-actions">
+            <button type="button" class="button primary" data-action="check-ems-exo" data-id="${esc(ex.id)}">${icon("check", 14)}Vérifier mes calculs</button>
+            <button type="button" class="button subtle" data-action="toggle-ems-exo-sol" data-id="${esc(ex.id)}">${isOpen ? "Masquer le corrigé" : "Afficher le corrigé complet"}</button>
+            <button type="button" class="button ${isDone ? "primary" : "subtle"}" style="margin-left:auto" data-action="toggle-ems-exo-done" data-id="${esc(ex.id)}">${isDone ? "✓ Maîtrisé" : "Marquer maîtrisé"}</button>
+          </div>
+          ${isOpen ? `<div class="exo-solution">
+            <span class="eyebrow">CORRIGÉ DÉTAILLÉ PAS À PAS</span>
+            <ol>${ex.solutionSteps.map(st => `<li>${rich(st)}</li>`).join("")}</ol>
+            <div style="font-size:12.5px;color:var(--text-soft)"><strong>Décision attendue :</strong> ${rich(ex.managerNote)}</div>
+            <div class="exo-pitfall"><strong>Piège classique à éviter :</strong> ${esc(ex.pitfall)}</div>
+          </div>` : ""}
+        </article>`;
+      }).join("")}`;
+    } else {
+      const R = E.interviewAndQuiz;
+      const answeredCount = Object.keys(state.emsQuizAnswers).length;
+      const score = R.quiz.filter((q, i) => state.emsQuizAnswers[i] === q.ans).length;
+      body = `<div class="section-block" style="margin-top:0">
+        <h3>${R.questions.length} questions d'entretien ciblées — Directeur général (Les EMS du Mandement)</h3>
+        <div class="accordion-list">${R.questions.map((q, i) => `<article class="accordion-item">
+          <button type="button" class="accordion-trigger" data-action="toggle-acc" aria-expanded="false" aria-controls="qems-${i}"><span class="question-index">${String(i + 1).padStart(2, "0")}</span><strong>${esc(q.q)}</strong>${icon("chevron-down", 16)}</button>
+          <div class="accordion-panel" id="qems-${i}" hidden>${rich(q.strat)}</div>
+        </article>`).join("")}</div>
+      </div>
+      <div class="section-block">
+        <div class="section-title-row">
+          <div><h2>QCM de validation EMS (${R.quiz.length} questions)</h2><p>Score actuel : <strong>${score} / ${R.quiz.length}</strong> (${answeredCount} répondue${answeredCount > 1 ? "s" : ""})</p></div>
+          <button type="button" class="button subtle" data-action="reset-quiz-ems">${icon("reset", 14)}Réinitialiser QCM</button>
+        </div>
+        ${R.quiz.map((q, qi) => {
+          const picked = state.emsQuizAnswers[qi];
+          const hasPicked = picked !== undefined;
+          return `<div class="quiz-card">
+            <h4>${qi + 1}. ${esc(q.q)}</h4>
+            <div class="quiz-opts">
+              ${q.opts.map((opt, oi) => {
+                const cls = !hasPicked ? "" : (oi === q.ans ? "is-correct" : (oi === picked ? "is-wrong" : ""));
+                return `<button type="button" class="quiz-opt ${cls}" data-action="answer-quiz-ems" data-qi="${qi}" data-oi="${oi}">${esc(opt)}</button>`;
+              }).join("")}
+            </div>
+            ${hasPicked ? `<div class="quiz-exp"><strong>Explication :</strong> ${esc(q.exp)}</div>` : ""}
+          </div>`;
+        }).join("")}
+      </div>`;
+    }
+
+    return `<section class="page" aria-labelledby="ems-title">
+      ${sectionHead("OFFRE FEGEMS N°59220 · SATIGNY & DARDAGNY (GE)", "Adjoint·e de direction <span class='text-gradient'>EMS du Mandement.</span>", "Évaluation de compatibilité (88 %), axes à améliorer, cours ciblés SMQ / Audits / 3 étages / CCT FEGEMS / nLPD, Kit Day 1 (3 sites), 8 exercices corrigés et QCM (12).", `<button type="button" class="button subtle" data-action="open-sources">${icon("book", 15)}FEGEMS / CO / nLPD</button>`)}
+      <div class="ch-tabs" role="tablist">
+        ${tabs.map(([id, lbl]) => `<button type="button" class="ch-tab${state.emsTab === id ? " is-active" : ""}" data-action="set-ems-tab" data-tab="${id}">${esc(lbl)}</button>`).join("")}
+      </div>
+      <div id="ems-body">${body}</div>
     </section>`;
   }
 
@@ -1922,6 +2231,9 @@
     (COURS_2541?.day1Kit?.sapPlaybook?.concepts || []).forEach(c => { if (`${c.code} ${c.name} ${c.role}`.toLowerCase().includes(q)) push("Kit Day 1 · SAP", `${c.code} — ${c.name}`, c.role.slice(0, 70), "cours-finance", null, "day1"); });
     (COURS_2541?.day1Kit?.templates || []).forEach(t => { if (`${t.title} ${t.context} ${t.content}`.toLowerCase().includes(q)) push("Modèle Day 1", t.title, t.context, "cours-finance", null, "day1"); });
     (COURS_2541?.day1Kit?.crisisScenarios || []).forEach(cr => { if (`${cr.service} ${cr.title} ${cr.situation}`.toLowerCase().includes(q)) push("Crise Day 1", cr.title, cr.service, "cours-finance", null, "day1"); });
+    (COURS_EMS_MANDEMENT?.smqCourse?.bridge || []).forEach(b => { if (`${b.fr} ${b.ch} ${b.detail}`.toLowerCase().includes(q)) push("EMS Mandement · SMQ", b.ch, b.fr, "poste-ems-mandement", null, "smq"); });
+    (COURS_EMS_MANDEMENT?.accueilCctCourse?.cctRules || []).forEach(r => { if (`${r.rule} ${r.detail}`.toLowerCase().includes(q)) push("EMS Mandement · CCT", r.rule, r.detail.slice(0, 70), "poste-ems-mandement", null, "accueil-cct"); });
+    (COURS_EMS_MANDEMENT?.day1Ems?.templates || []).forEach(t => { if (`${t.title} ${t.context} ${t.content}`.toLowerCase().includes(q)) push("Modèle EMS Mandement", t.title, t.context, "poste-ems-mandement", null, "day1-ems"); });
     SUPPORT_JOBS.forEach(s => { if (`${s.name} ${s.diploma} ${s.missions.join(" ")}`.toLowerCase().includes(q)) push("Métier support", s.name, s.family, "metiers-support", "open-support", s.id); });
     JOBS.forEach(j => { if (`${j.name} ${j.salary} ${j.delegations.join(" ")}`.toLowerCase().includes(q)) push("Poste cadre", j.name, j.canton, "metiers", "open-job", j.id); });
     MEETINGS.forEach(m => { if (`${m.name} ${m.full} ${m.purpose}`.toLowerCase().includes(q)) push("Réunion", m.name, `${m.formality} · ${m.kind}`, "reunions", "open-meeting", m.id); });
@@ -1956,6 +2268,7 @@
       accueil: renderHome,
       parcours: renderParcours,
       "cours-finance": renderCoursFinance,
+      "poste-ems-mandement": renderPosteEmsMandement,
       flashcards: () => window.SUISSE_FLASHCARDS.renderPage({
         deckId: state.fcDeck, query: state.fcQuery, studyMode: state.fcStudy,
         onlyTodo: state.fcTodo, studyIndex: state.fcIdx, flipped: state.fcFlip, shuffleSeed: state.fcSeed
@@ -2027,6 +2340,7 @@
       if (nav === "reunions" && id === "decodeur") state.meetTab = "decodeur";
       if (nav === "qualite" && (id === "logiciels" || id === "documents")) state.qualTab = id;
       if (nav === "cours-finance" && ["mch2", "ocej", "budget", "sci", "rh-quiz", "diagnostic", "exercices", "day1"].includes(id)) state.c2541Tab = id;
+      if (nav === "poste-ems-mandement" && ["diagnostic", "smq", "accueil-cct", "day1-ems", "exercices-ems", "entretien-ems"].includes(id)) state.emsTab = id;
       if (nav === "glossaire") { state.glTab = "glossaire"; state.glQuery = id || ""; state.glLetter = "Tout"; state.glPage = 1; }
       renderPage(nav);
       if (act === "open-est") openEstablishment(id);
@@ -2184,6 +2498,76 @@
       }
       renderPage("cours-finance", { pushHash: false });
     }
+    else if (action === "set-ems-tab") { state.emsTab = actEl.dataset.tab; renderPage("poste-ems-mandement", { pushHash: false }); }
+    else if (action === "toggle-ems-crisis") {
+      const id = actEl.dataset.id;
+      if (state.emsCrisisOpen.has(id)) state.emsCrisisOpen.delete(id); else state.emsCrisisOpen.add(id);
+      renderPage("poste-ems-mandement", { pushHash: false });
+    }
+    else if (action === "copy-ems-tpl") {
+      const tpl = (COURS_EMS_MANDEMENT?.day1Ems?.templates || []).find(t => t.id === actEl.dataset.id);
+      if (!tpl) return;
+      const done = () => showToast("Modèle EMS copié dans le presse-papiers !");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(tpl.content).then(done).catch(() => {
+          const ta = document.createElement("textarea");
+          ta.value = tpl.content; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); } catch { showToast("Sélectionnez le texte manuellement."); }
+          ta.remove();
+        });
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = tpl.content; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch { showToast("Sélectionnez le texte manuellement."); }
+        ta.remove();
+      }
+    }
+    else if (action === "answer-quiz-ems") {
+      state.emsQuizAnswers[Number(actEl.dataset.qi)] = Number(actEl.dataset.oi);
+      renderPage("poste-ems-mandement", { pushHash: false });
+    }
+    else if (action === "reset-quiz-ems") { state.emsQuizAnswers = {}; renderPage("poste-ems-mandement", { pushHash: false }); }
+    else if (action === "set-ems-exo-cat") { state.emsExoCat = actEl.dataset.val; renderPage("poste-ems-mandement", { pushHash: false }); }
+    else if (action === "toggle-ems-exo-sol") {
+      const id = actEl.dataset.id;
+      if (state.emsExoOpenSolutions.has(id)) state.emsExoOpenSolutions.delete(id); else state.emsExoOpenSolutions.add(id);
+      renderPage("poste-ems-mandement", { pushHash: false });
+    }
+    else if (action === "toggle-ems-exo-done") {
+      const id = actEl.dataset.id;
+      if (state.emsExoDone[id]) delete state.emsExoDone[id]; else state.emsExoDone[id] = true;
+      writeJSON(STORE.emsExoDone, state.emsExoDone);
+      showToast(state.emsExoDone[id] ? "Exercice EMS marqué comme maîtrisé !" : "Exercice EMS remis à travailler.");
+      renderPage("poste-ems-mandement", { pushHash: false });
+    }
+    else if (action === "reset-ems-exos") {
+      state.emsExoDone = {}; state.emsExoResults = {}; state.emsExoInputs = {}; state.emsExoOpenSolutions.clear();
+      writeJSON(STORE.emsExoDone, {});
+      renderPage("poste-ems-mandement", { pushHash: false });
+      showToast("Progression exercices EMS réinitialisée.");
+    }
+    else if (action === "check-ems-exo") {
+      const id = actEl.dataset.id;
+      const ex = (COURS_EMS_MANDEMENT?.exercises || []).find(x => x.id === id);
+      if (!ex) return;
+      const res = {};
+      let allOk = true;
+      ex.checks.forEach(ck => {
+        const raw = String(state.emsExoInputs[`${ex.id}__${ck.id}`] ?? "").replace(/['\s\u00a0]/g, "").replace(",", ".");
+        const num = parseFloat(raw);
+        if (Number.isFinite(num) && Math.abs(num - ck.expected) <= (ck.tol ?? 1)) res[ck.id] = "ok";
+        else { res[ck.id] = "err"; allOk = false; }
+      });
+      state.emsExoResults[ex.id] = res;
+      if (allOk) {
+        state.emsExoDone[ex.id] = true;
+        writeJSON(STORE.emsExoDone, state.emsExoDone);
+        showToast(`Bravo ! Exercice EMS ${ex.num} entièrement exact.`);
+      } else {
+        showToast("Certains calculs sont à revérifier.");
+      }
+      renderPage("poste-ems-mandement", { pushHash: false });
+    }
     else if (action === "toggle-acc") {
       const expanded = actEl.getAttribute("aria-expanded") === "true";
       const panel = document.getElementById(actEl.getAttribute("aria-controls"));
@@ -2225,6 +2609,15 @@
     if (e.target.dataset?.exoNote) {
       state.exoNotes[e.target.dataset.exoNote] = e.target.value;
       writeJSON(STORE.exoNotes, state.exoNotes);
+      return;
+    }
+    if (e.target.dataset?.emsExoInput) {
+      state.emsExoInputs[e.target.dataset.emsExoInput] = e.target.value;
+      return;
+    }
+    if (e.target.dataset?.emsExoNote) {
+      state.emsExoNotes[e.target.dataset.emsExoNote] = e.target.value;
+      writeJSON(STORE.emsExoNotes, state.emsExoNotes);
       return;
     }
     const id = e.target.id;
